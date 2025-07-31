@@ -99,11 +99,13 @@ Prerequisites: The SMTP Server setup has to be completed.
 ### Enable remote login ("magic link"):
 Tick to enable remote login, i.e. a link that allows user to log in via a different device.
 
-The remote login feature was made for devices where it is hard to enter a lot of text, like on ebook readers. After enabling this feature you see the magic link link on the login page:
+**The remote login feature was made for devices where it is hard to enter a lot of text, like on ebook readers**. After enabling this feature you see the Magic Link, link, on the login page:
 
-![](/wiki_images/cwa-login-page.png)
+![Magic Link Functionality](https://raw.githubusercontent.com/crocodilestick/Calibre-Web-Automated/refs/heads/main//wiki_images/cwa-login-page.png)
 
-On your ebook reader (or any other device you want to get logged in) you click on magic link. Afterwards you log in on you desktop computer with the account you want to get logged in on the reader and afterwards you enter the generated magic link (visible on your ebook reader) in the desktop computer. Magically after one or two seconds you are logged in on the ebook reader, too.
+**On your ebook reader (or any other device you want to get logged in) you click on Magic Link**. Afterwards you log in on you desktop computer with the account you want to get logged in on the reader and afterwards you enter the generated magic link (visible on your ebook reader) in the desktop computer. Magically after one or two seconds you are logged in on the ebook reader, too.
+
+**Calibre-Web Automated also adds QR Code functionality on the Magic Link Page!**
 
 #### Enable Kobo sync
 It's possible to sync your kobo reader with Calibre-Web Automated. Configuration details are described [here](https://github.com/janeczku/calibre-web/wiki/Kobo-Integration).
