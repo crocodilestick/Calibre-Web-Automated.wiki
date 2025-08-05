@@ -10,13 +10,13 @@
 Help make Calibre-Web Automated accessible to users around the world by improving translations! Follow these steps to add or update translations for your language:
 
 
-## 1️⃣ Find Your Language's Translation File
+## 1️⃣ &nbsp;Find Your Language's Translation File
 - 🌐 Navigate to the [translations section of the CWA repository](https://github.com/janeczku/calibre-web/tree/master/cps/translations).
 - 🗂️ Locate the folder for your language (e.g., `de` for German, `fr` for French).
 - 📥 Download the `messages.po` file from `cps/translations/<your_language>/LC_MESSAGES/messages.po`.
 
 
-## 2️⃣ Edit the Translation File
+## 2️⃣ &nbsp;Edit the Translation File
 - 📝 Use a translation editor such as:
   - [PoEdit](https://poedit.net/download) (free desktop app)
   - [Loco's free online .po editor](https://localise.biz/free/poeditor)
@@ -25,14 +25,14 @@ Help make Calibre-Web Automated accessible to users around the world by improvin
   - 🔄 Improve or correct existing translations as needed
 
 
-## 3️⃣ Submit Your Changes
+## 3️⃣ &nbsp;Submit Your Changes
 - 🔙 Return to the translation file in the GitHub repo.
 - ✏️ Click the pencil icon to edit, or fork the repository if you prefer to work locally.
 - 📤 Replace the existing `messages.po` file with your updated version.
 - 🚀 Submit a Pull Request (PR) with a short description of your changes.
 
 
-## 4️⃣ Review & Merge
+## 4️⃣ &nbsp;Review & Merge
 - 👀 The project maintainers will review your PR and merge it if everything looks good.
 - 🎉 Your translations will be included in the next release!
 
@@ -73,4 +73,4 @@ Help make Calibre-Web Automated accessible to users around the world by improvin
 <br>
 
 
-🙏 Thank you for helping make Calibre-Web Automated better for everyone! Your contributions make a real difference to users worldwide.
+🙏 Thank you for helping make Calibre-Web Automated better for everyone! Your contributions make a real difference to users worldwide ❤️
