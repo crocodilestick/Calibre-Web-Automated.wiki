@@ -6,6 +6,8 @@
 
 # 📈 Current Translation Status (updated automatically)
 
+<div style="place-self: center;">
+
 <!-- TRANSLATION_STATUS_START -->
 | Language | Total Strings | Untranslated | Completion |
 |---|---|---|---|
@@ -37,6 +39,8 @@
 | zh_Hans_CN | 904 | 57 | 93% |
 | zh_Hant_TW | 904 | 123 | 86% |
 <!-- TRANSLATION_STATUS_END -->
+
+</div>
 
 # 🚀 How to Contribute Translations to Calibre-Web Automated
 
