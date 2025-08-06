@@ -11,33 +11,33 @@
 <!-- TRANSLATION_STATUS_START -->
 | Language | Total Strings | Untranslated | Completion |
 |---|---|---|---|
-| cs | 904 | 229 | 74% |
-| de | 904 | 0 | 100% |
-| el | 904 | 207 | 77% |
-| es | 904 | 126 | 86% |
-| fi | 904 | 346 | 61% |
-| fr | 904 | 113 | 87% |
-| gl | 904 | 79 | 91% |
-| hu | 904 | 396 | 56% |
-| id | 904 | 77 | 91% |
-| it | 904 | 40 | 95% |
-| ja | 904 | 79 | 91% |
-| km | 904 | 512 | 43% |
-| ko | 904 | 39 | 95% |
-| nl | 904 | 59 | 93% |
-| no | 904 | 234 | 74% |
-| pl | 904 | 126 | 86% |
-| pt | 904 | 58 | 93% |
-| pt_BR | 904 | 79 | 91% |
-| ru | 904 | 265 | 70% |
-| sk | 904 | 57 | 93% |
-| sl | 904 | 39 | 95% |
-| sv | 904 | 139 | 84% |
-| tr | 904 | 403 | 55% |
-| uk | 904 | 422 | 53% |
-| vi | 904 | 328 | 63% |
-| zh_Hans_CN | 904 | 57 | 93% |
-| zh_Hant_TW | 904 | 123 | 86% |
+| Czech (cs) | 904 | 229 | 74% |
+| German (de) | 904 | 0 | 100% |
+| Greek (el) | 904 | 207 | 77% |
+| Spanish (es) | 904 | 126 | 86% |
+| Finnish (fi) | 904 | 346 | 61% |
+| French (fr) | 904 | 113 | 87% |
+| Galician (gl) | 904 | 79 | 91% |
+| Hungarian (hu) | 904 | 396 | 56% |
+| Indonesian (id) | 904 | 77 | 91% |
+| Italian (it) | 904 | 40 | 95% |
+| Japanese (ja) | 904 | 79 | 91% |
+| Khmer (km) | 904 | 512 | 43% |
+| Korean (ko) | 904 | 39 | 95% |
+| Dutch (nl) | 904 | 59 | 93% |
+| Norwegian (no) | 904 | 234 | 74% |
+| Polish (pl) | 904 | 126 | 86% |
+| Portuguese (pt) | 904 | 58 | 93% |
+| Portuguese (Brazil) (pt_BR) | 904 | 79 | 91% |
+| Russian (ru) | 904 | 265 | 70% |
+| Slovak (sk) | 904 | 57 | 93% |
+| Slovenian (sl) | 904 | 39 | 95% |
+| Swedish (sv) | 904 | 139 | 84% |
+| Turkish (tr) | 904 | 403 | 55% |
+| Ukrainian (uk) | 904 | 422 | 53% |
+| Vietnamese (vi) | 904 | 328 | 63% |
+| Chinese (Simplified, China) (zh_Hans_CN) | 904 | 57 | 93% |
+| Chinese (Traditional, Taiwan) (zh_Hant_TW) | 904 | 123 | 86% |
 <!-- TRANSLATION_STATUS_END -->
 
 </div>
