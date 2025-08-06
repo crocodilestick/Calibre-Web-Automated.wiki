@@ -6,7 +6,11 @@
 
 ### If your langauage needs help, by default you'll see a notification like this that'll link you to this page & encourage you to contribute!:
 
+<br>
+
 ![](https://raw.githubusercontent.com/crocodilestick/Calibre-Web-Automated/refs/heads/main/wiki_images/cwa_translation_required.png)
+
+<br>
 
 # 📈 Current Translation Status (updated automatically)
 
