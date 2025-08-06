@@ -7,6 +7,35 @@
 # 📈 Current Translation Status (updated automatically)
 
 <!-- TRANSLATION_STATUS_START -->
+| Language | Total Strings | Untranslated | Completion |
+|---|---|---|---|
+| cs | 904 | 229 | 74% |
+| de | 904 | 0 | 100% |
+| el | 904 | 207 | 77% |
+| es | 904 | 126 | 86% |
+| fi | 904 | 346 | 61% |
+| fr | 904 | 113 | 87% |
+| gl | 904 | 79 | 91% |
+| hu | 904 | 396 | 56% |
+| id | 904 | 77 | 91% |
+| it | 904 | 40 | 95% |
+| ja | 904 | 79 | 91% |
+| km | 904 | 512 | 43% |
+| ko | 904 | 39 | 95% |
+| nl | 904 | 59 | 93% |
+| no | 904 | 234 | 74% |
+| pl | 904 | 126 | 86% |
+| pt | 904 | 58 | 93% |
+| pt_BR | 904 | 79 | 91% |
+| ru | 904 | 265 | 70% |
+| sk | 904 | 57 | 93% |
+| sl | 904 | 39 | 95% |
+| sv | 904 | 139 | 84% |
+| tr | 904 | 403 | 55% |
+| uk | 904 | 422 | 53% |
+| vi | 904 | 328 | 63% |
+| zh_Hans_CN | 904 | 57 | 93% |
+| zh_Hant_TW | 904 | 123 | 86% |
 <!-- TRANSLATION_STATUS_END -->
 
 # 🚀 How to Contribute Translations to Calibre-Web Automated
