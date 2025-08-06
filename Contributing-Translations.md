@@ -82,7 +82,7 @@ Help make Calibre-Web Automated accessible to users around the world by improvin
 - 🌎 You can contribute translations for any language, even if it is not yet listed—just create a new folder following the existing structure.
 
 
-## 🛠️ Translation Conventions & Best Practices
+## ✅ Translation Conventions & Best Practices
 
 - ✏️ Only edit the `msgstr` fields—do not change the `msgid` values.
 - 🧹 Try to keep translations clear, concise, and consistent with the style of the app.
