@@ -3,12 +3,7 @@
 ![Calibre-Web Automated](https://raw.githubusercontent.com/crocodilestick/Calibre-Web-Automated/refs/heads/main/README_images/CWA-banner.png "Calibre-Web Automated")
 
 ### ⚠️ This Wiki is still a work in progress, if there's anything missing you think should be here, please contribute! ❤️
-
-<br>
-
 ___
-
-<br>
 
 **Hello and welcome to the Calibre-Web Automated Wiki!** We sincerely hope that whatever information or assistance you require you can find here however as the project itself it constantly changing and evolving, so is this wiki. If you see anything that seems wrong, out of date, or missing please let us know either in the [Discord](https://discord.gg/EjgSeek94R), making an issue on the project or even fixing or adding whatever info is wrong or missing yourself!
 
