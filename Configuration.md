@@ -1,3 +1,15 @@
+# Enviroment Variables
+
+Enviroment variables can be set in the `enviroment:` section of your docker-compose file. CWA has a number of available enviroment variables that can be used to change it's default behaviour, to tailor it to your specific usecase/ deployment and/or to add or remove functionality:
+
+| ENV Variable |  | Function |
+|---| --- |---|
+| `TZ` | `DEFAULT:UTC` (optional) | Set this to match your current [timezone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
+| `HARDCOVER_TOKEN` | `DEFAULT:None` (optional) | Add the [Hardcover](https://hardcover.app/) API Key you want to use for **Metadata Fetching** here |
+| `NETWORK_SHARE_MODE` | `DEFAULT:False` (optional) | On network shares (NFS/SMB), filesystem events can be unreliable or unavailable. When NETWORK_SHARE_MODE=true is set, CWA switches the ingest and metadata watcher services to a polling-based watcher that periodically scans for changes. This improves reliability on NAS/network mounts at the cost of slightly higher I/O and up to a few seconds of latency |
+| `CWA_WATCH_MODE` | `DEFAULT:inotify` (optional) | On **Docker Desktop** (Windows/macOS), the container runs on a LinuxKit/WSL2 VM and host-mounted paths may not propagate inotify events reliably. **CWA auto-detects Docker Desktop at startup and prefers the same polling watcher for reliability.** - **Advanced:** You can also force polling regardless of share mode by setting `CWA_WATCH_MODE=poll` |
+| `DISABLE_LIBRARY_AUTOMOUNT` | `DEFAULT:False` (optional) | Skip the automatic library detection/mount at startup. When enabled, the auto-library service will not run. |
+
 # Run-time Configuration Options
 
 The configuration can be changed as admin in the admin panel under **Basic Configuration** and **UI Configuration**
