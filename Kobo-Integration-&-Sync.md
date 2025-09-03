@@ -1,4 +1,4 @@
-# Kobo Integration & Kobo Sync
+# CWA's Integrations with Kobo
 
 Calibre-Web Automated (CWA) provides comprehensive integration with Kobo e-readers, allowing you to sync your library, reading progress, and manage your collection directly from your device. This guide covers both user setup and developer implementation details.
 
