@@ -4,7 +4,7 @@
 - 💡 When using Calibre-Web Automated, you may see a notification if your language is missing translations. You can also open your `.po` file in PoEdit or another editor to see which entries are still untranslated (`msgstr ""`).
 - 🎯 If you want to help but aren't sure which strings are most important, focus on those that appear in the web interface or are marked as fuzzy/incomplete.
 
-### If your langauage needs help, by default you'll see a notification like this that'll link you to this page & encourage you to contribute!:
+### If your language needs help, by default you'll see a notification like this that'll link you to this page & encourage you to contribute!:
 
 <br>
 
