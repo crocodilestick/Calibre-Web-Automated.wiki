@@ -179,8 +179,9 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
    ```
    Client Type: OpenID Connect
    Client ID: calibre-web-automated
-   Valid Redirect URIs: https://your-cwa.com/login/generic/authorized
+   Valid Redirect URIs: https://your-cwa-domain.com/login/generic/authorized
    ```
+   ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
 
 2. **Get Metadata URL**:
    ```
@@ -211,9 +212,10 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
    ```
    Authorization flow: default-authorization-flow
    Client type: Confidential
-   Redirect URIs: https://your-cwa.com/login/generic/authorized
+   Redirect URIs: https://your-cwa-domain.com/login/generic/authorized
    Scopes: openid profile email ak_proxy
    ```
+   ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
 
 3. **CWA Configuration**:
    ```
@@ -228,7 +230,9 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 1. **Google Cloud Console**:
    - Create OAuth 2.0 credentials
-   - Add redirect URI: `https://your-cwa.com/login/generic/authorized`
+   - Add redirect URI: `https://your-cwa-domain.com/login/generic/authorized`
+   
+   ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
 
 2. **CWA Configuration**:
    ```
@@ -243,8 +247,10 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 1. **Azure Portal**:
    - Register new application
-   - Add redirect URI: `https://your-cwa.com/login/generic/authorized`
+   - Add redirect URI: `https://your-cwa-domain.com/login/generic/authorized`
    - Generate client secret
+   
+   ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
 
 2. **CWA Configuration**:
    ```
@@ -258,6 +264,28 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 ---
 
 ## 🧪 Testing & Troubleshooting
+
+### 🔗 Callback/Redirect URI Configuration
+
+**CRITICAL**: All OAuth providers require you to configure the exact callback URI that CWA will use. The callback URI format depends on which OAuth provider you're configuring:
+
+| Provider Type | Callback URI Format | Example |
+|---------------|-------------------|---------|
+| **Generic OAuth** | `https://your-cwa-domain.com/login/generic/authorized` | `https://library.example.com/login/generic/authorized` |
+| **GitHub** | `https://your-cwa-domain.com/login/github/authorized` | `https://library.example.com/login/github/authorized` |
+| **Google** | `https://your-cwa-domain.com/login/google/authorized` | `https://library.example.com/login/google/authorized` |
+
+#### Important Notes:
+- ⚠️ **HTTPS Required**: Most OAuth providers require HTTPS for production deployments
+- ⚠️ **Exact Match**: The callback URI must match exactly (including trailing slashes, if any)
+- ⚠️ **Domain**: Replace `your-cwa-domain.com` with your actual CWA domain
+- ⚠️ **Port**: Include port numbers if not using standard ports (e.g., `:8083`)
+
+#### Provider-Specific Callback URI Setup:
+- **Keycloak**: Add to "Valid Redirect URIs" in client configuration
+- **Authentik**: Add to "Redirect URIs" in provider configuration  
+- **Google**: Add to "Authorized redirect URIs" in Google Cloud Console
+- **Azure AD**: Add to "Redirect URIs" in app registration
 
 ### Built-in Test Tools
 
@@ -278,29 +306,57 @@ CWA provides two testing methods:
 #### ❌ "Unable to fetch OAuth metadata"
 **Cause**: Metadata URL is incorrect or inaccessible
 **Solution**: 
-- Verify the metadata URL in a browser
-- Check network connectivity
+- Verify the metadata URL in a browser - it should return JSON
+- Check network connectivity from CWA to the OAuth provider
 - Ensure SSL certificates are valid
+- Try the **Metadata URL Test** button in the admin panel
 
 #### ❌ "Login failed: User profile incomplete"
-**Cause**: Required JWT fields are missing
+**Cause**: Required JWT fields are missing from the OAuth provider response
 **Solution**:
-- Check **Username Field** and **Email Field** mappings
-- Verify OAuth scopes include required claims
-- Use provider's token inspector to see available fields
+- Check **Username Field** and **Email Field** mappings match your provider's JWT claims
+- Verify OAuth scopes include required claims (e.g., `profile`, `email`)
+- Use your provider's token inspector or logs to see available fields
+- Common field names: `preferred_username`, `sub`, `username`, `email`, `mail`
 
-#### ❌ "Invalid redirect URI"
-**Cause**: Redirect URI mismatch
+#### ❌ "Invalid redirect URI" / "Redirect URI mismatch"
+**Cause**: The callback URI configured in CWA doesn't match what's configured in your OAuth provider
 **Solution**:
 - Ensure redirect URI is: `https://your-cwa-domain.com/login/generic/authorized`
 - Check for trailing slashes and HTTP vs HTTPS
+- Include port numbers if using non-standard ports (e.g., `:8083`)
+- The URI must match **exactly** in both CWA and your OAuth provider
 
 #### ❌ Users not getting admin privileges
-**Cause**: Group mapping issues
+**Cause**: Group mapping issues or missing group claims
 **Solution**:
-- Add `groups` to OAuth scopes
-- Verify **Admin Group** field matches provider group name
-- Check JWT token contains groups claim
+- Add `groups` to OAuth scopes: `openid profile email groups`
+- Verify **Admin Group** field matches provider group name exactly (case-sensitive)
+- Check JWT token contains groups claim using your provider's token inspector
+- Ensure users belong to the configured admin group in your OAuth provider
+
+#### ❌ "Login failed, No User Linked With OAuth Account"
+**Cause**: OAuth user exists but isn't linked to a CWA user account
+**Solution**:
+- This typically happens when public registration is disabled
+- Admin users need to manually create accounts for OAuth users
+- Consider enabling public registration temporarily to allow OAuth user creation
+- Link existing accounts by logging in with standard auth, then linking OAuth in profile settings
+
+#### ❌ "Failed to log in with Generic OAuth"
+**Cause**: General OAuth authentication failure
+**Solution**:
+- Check CWA logs for detailed error messages
+- Verify OAuth provider is accessible from CWA
+- Test OAuth configuration using the built-in test tools
+- Ensure OAuth client is properly configured in your provider
+
+#### ❌ Users created via OAuth can't log in with passwords
+**Cause**: OAuth users don't have passwords set in CWA
+**Solution**:
+- This is expected behavior - OAuth users authenticate via OAuth only
+- If switching to standard authentication, admin must set passwords manually
+- See [Authentication Mode Switching](#-authentication-mode-switching) section
 
 ### Debug Mode
 
@@ -361,7 +417,47 @@ Enable debug logging to troubleshoot OAuth issues:
 
 ---
 
-## 📝 Changelog & Updates
+## � Authentication Mode Switching
+
+### Important Considerations When Switching Authentication Methods
+
+#### From OAuth to Standard Authentication
+
+⚠️ **Critical**: Users created via OAuth authentication **do not have passwords set** in CWA. If you switch from OAuth authentication back to standard username/password authentication, these users will be unable to log in.
+
+**Before switching from OAuth to standard authentication:**
+
+1. **Identify OAuth-only users**: Users created through OAuth will not have passwords
+2. **Set passwords for OAuth users**: Admin users must manually set passwords for these accounts
+3. **Notify affected users**: Inform users about the authentication method change
+
+#### Setting Passwords for OAuth Users
+
+As an admin, you can set passwords for OAuth-created users:
+
+1. Navigate to **Admin Panel** → **Edit/Add Users**
+2. Select the OAuth-created user
+3. Set a new password in the password field
+4. Save the changes
+
+#### From Standard to OAuth Authentication
+
+This transition is generally smoother:
+- Existing users with passwords can still use them (if not OAuth-only mode)
+- Users can link their OAuth accounts to existing accounts
+- No password data is lost
+
+#### Best Practices
+
+1. **Plan transitions carefully**: Switching authentication methods affects all users
+2. **Communicate changes**: Inform users before making authentication changes
+3. **Test with a small group**: Test OAuth configuration with admin users first
+4. **Backup user data**: Always backup the `app.db` before making major configuration changes
+5. **Document process**: Keep records of which users were created via which authentication method
+
+---
+
+## �📝 Changelog & Updates
 
 ### Recent Enhancements (v3.1+)
 
