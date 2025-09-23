@@ -108,9 +108,16 @@ The enhanced ingest system supports multiple input methods:
 ## Key Features
 
 ### 🛡️ **Timeout Protection**
+- **Coordinated Timeouts**: Processor handles internal timeout logic while service provides safety timeout (3x configured)
 - **Automatic Timeout**: Prevents hanging processes with configurable timeout (default: 15 minutes)
 - **Failed File Backup**: Problematic files are automatically backed up with timestamps
 - **Service Continuity**: Ensures the ingest service never gets stuck
+
+### 🔒 **Process Lock Management**
+- **Robust Locking**: Advanced ProcessLock class with PID tracking and stale lock detection
+- **Automatic Recovery**: System automatically cleans up orphaned processes and stale locks
+- **Race Condition Prevention**: Proper file locking prevents multiple processors from running simultaneously
+- **Container Restart Safety**: Process recovery service ensures clean state after container restarts
 
 ### 📋 **Intelligent Queuing**
 - **Busy Handling**: Files that can't be processed immediately are queued for retry
@@ -127,6 +134,8 @@ The enhanced ingest system supports multiple input methods:
 - **Timestamped Backups**: Failed files are saved with timestamps for investigation
 - **Detailed Logging**: Comprehensive logging for troubleshooting
 - **Graceful Degradation**: System continues operating even when individual files fail
+- **Database Connection Safety**: All database operations use proper context managers to prevent leaks
+- **Permission Error Recovery**: Graceful handling of permission errors in network share environments
 
 ### 📄 **Manifest System**
 - **Smart Actions**: Special `.cwa.json` files enable advanced processing instructions
@@ -193,7 +202,8 @@ state:filename:timestamp:detail
 - `processing:filename:timestamp` - Currently processing a file
 - `queued:filename:timestamp` - File added to retry queue
 - `completed:filename:timestamp` - File successfully processed
-- `timeout:filename:timestamp` - File processing timed out
+- `timeout:filename:timestamp` - File processing timed out (internal processor timeout)
+- `safety_timeout:filename:timestamp` - File hit safety timeout (indicates serious issue)
 - `error:filename:code:timestamp` - Processing error occurred
 
 ### Programmatic Status Checking
@@ -252,12 +262,19 @@ cat /config/cwa_ingest_retry_queue
 4. **Check Logs**: Review container logs for detailed error information
 5. **Web Upload Timeouts**: Large uploads may need increased web server timeout settings
 
-#### Queue Building Up
+#### Process Lock Issues
 
-1. **Check Processing Speed**: Monitor how long individual files take
-2. **Increase Timeout**: If files are timing out unnecessarily
-3. **Check Resources**: Ensure sufficient CPU/memory for conversion
-4. **Increase Queue Size**: Adjust `CWA_INGEST_MAX_QUEUE_SIZE` if needed
+1. **Check Lock Status**: Verify no stale lock files exist in `/tmp/`
+2. **Container Restart**: The process recovery service automatically cleans up on restart
+3. **Manual Cleanup**: If needed, remove lock files: `rm -f /tmp/ingest_processor.lock`
+4. **Check Orphaned Processes**: Look for hung Python processes: `ps aux | grep ingest_processor`
+
+#### Permission Problems
+
+1. **Network Shares**: Set `NETWORK_SHARE_MODE=true` for NFS/SMB environments
+2. **File Ownership**: Ensure files are owned by container user (abc:abc)
+3. **Directory Permissions**: Verify ingest directory is writable
+4. **Failed Backup Location**: Check `/config/processed_books/failed/` for permission error backups
 
 ### Failed File Investigation
 
@@ -266,12 +283,15 @@ Failed files are saved with descriptive timestamps:
 /config/processed_books/failed/
 ├── 20250902_143052_timeout_large-book.epub
 ├── 20250902_143127_retry_timeout_corrupted-file.pdf
-└── 20250902_143200_timeout_problematic-book.mobi
+├── 20250902_143200_safety_timeout_problematic-book.mobi
+└── 20250902_143301_permission_error_network-file.epub
 ```
 
 **Filename Format:**
-- `YYYYMMDD_HHMMSS_timeout_originalname.ext` - Files that timed out on first attempt
+- `YYYYMMDD_HHMMSS_timeout_originalname.ext` - Files that timed out on first attempt (processor timeout)
 - `YYYYMMDD_HHMMSS_retry_timeout_originalname.ext` - Files that timed out during retry
+- `YYYYMMDD_HHMMSS_safety_timeout_originalname.ext` - Files that hit the safety timeout (serious issue)
+- `YYYYMMDD_HHMMSS_permission_error_originalname.ext` - Files with permission/access issues
 
 ### Log Analysis
 
@@ -282,6 +302,27 @@ docker logs -f calibre-web-automated | grep "cwa-ingest-service"
 # Check for specific patterns
 docker logs calibre-web-automated | grep -E "(TIMEOUT|ERROR|queue)"
 ```
+
+### System Recovery Features
+
+The Enhanced Ingest System includes automatic recovery mechanisms:
+
+1. **Process Recovery Service**: Automatically runs on container startup to:
+   - Clean up stale temporary files older than 1 hour
+   - Reset stuck processing status
+   - Identify orphaned CWA processes
+   
+2. **Lock File Management**: Robust locking system that:
+   - Tracks process IDs to detect stale locks
+   - Automatically cleans up locks from dead processes
+   - Prevents race conditions in concurrent access
+
+3. **Database Connection Safety**: All database operations use context managers to prevent connection leaks
+
+4. **Coordinated Timeout System**: 
+   - Processor handles internal timeout logic (configurable timeout)
+   - Service provides safety timeout (3x configured timeout) as last resort
+   - Prevents conflicts between different timeout mechanisms
 
 ## Advanced Configuration
 
