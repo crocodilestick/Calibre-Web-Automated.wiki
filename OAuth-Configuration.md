@@ -190,6 +190,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 3. **CWA Configuration**:
    ```
+   OAuth Redirect Host: https://your-cwa-domain.com
    Metadata URL: [metadata URL from step 2]
    Client ID: calibre-web-automated
    Client Secret: [from Keycloak client credentials]
@@ -219,6 +220,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 3. **CWA Configuration**:
    ```
+   OAuth Redirect Host: https://your-authentik.com
    Metadata URL: https://your-authentik.com/application/o/calibre-web-automated/.well-known/openid-configuration
    Client ID: [from Authentik application]
    Client Secret: [from Authentik application]
@@ -236,6 +238,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 2. **CWA Configuration**:
    ```
+   OAuth Redirect Host: https://your-cwa-domain.com
    Metadata URL: https://accounts.google.com/.well-known/openid-configuration
    Client ID: [your-client-id].apps.googleusercontent.com
    Client Secret: [your-client-secret]
@@ -254,6 +257,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 2. **CWA Configuration**:
    ```
+   OAuth Redirect Host: https://your-cwa-domain.com
    Metadata URL: https://login.microsoftonline.com/[tenant-id]/.well-known/openid-configuration
    Client ID: [application-id]
    Client Secret: [client-secret]
@@ -275,11 +279,37 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 | **GitHub** | `https://your-cwa-domain.com/login/github/authorized` | `https://library.example.com/login/github/authorized` |
 | **Google** | `https://your-cwa-domain.com/login/google/authorized` | `https://library.example.com/login/google/authorized` |
 
+#### OAuth Redirect Host Configuration
+
+**NEW**: CWA now includes an **OAuth Redirect Host** setting to prevent "invalid redirect URI" errors that can occur when accessing CWA through different hostnames or after extended periods of inactivity.
+
+**When to use OAuth Redirect Host**:
+- 🌐 Accessing CWA via multiple hostnames or subdomains
+- 🔄 Behind reverse proxies (nginx, Apache, Caddy, etc.)
+- 🏠 Using dynamic DNS or changing IP addresses
+- ❌ Experiencing "invalid redirect URI" errors that resolve on retry
+
+**How to configure**:
+1. Navigate to **Admin Panel** → **Basic Configuration** → **OAuth Settings**
+2. Find the **OAuth Redirect Host** field
+3. Enter your public CWA URL including protocol: `https://your-domain.com`
+4. Save and restart CWA
+
+**Example configurations**:
+```
+✅ Correct: https://library.example.com
+✅ Correct: https://calibre.mydomain.org:8083
+✅ Correct: https://192.168.1.100:8083
+❌ Wrong: library.example.com (missing protocol)
+❌ Wrong: http://library.example.com/path (includes path)
+```
+
 #### Important Notes:
 - ⚠️ **HTTPS Required**: Most OAuth providers require HTTPS for production deployments
 - ⚠️ **Exact Match**: The callback URI must match exactly (including trailing slashes, if any)
 - ⚠️ **Domain**: Replace `your-cwa-domain.com` with your actual CWA domain
 - ⚠️ **Port**: Include port numbers if not using standard ports (e.g., `:8083`)
+- 🔧 **Auto-Configuration**: Leave OAuth Redirect Host empty to use automatic detection
 
 #### Provider-Specific Callback URI Setup:
 - **Keycloak**: Add to "Valid Redirect URIs" in client configuration
@@ -320,12 +350,19 @@ CWA provides two testing methods:
 - Common field names: `preferred_username`, `sub`, `username`, `email`, `mail`
 
 #### ❌ "Invalid redirect URI" / "Redirect URI mismatch"
-**Cause**: The callback URI configured in CWA doesn't match what's configured in your OAuth provider
+**Cause**: The callback URI configured in CWA doesn't match what's configured in your OAuth provider, or inconsistent redirect URIs due to changing request context
 **Solution**:
-- Ensure redirect URI is: `https://your-cwa-domain.com/login/generic/authorized`
-- Check for trailing slashes and HTTP vs HTTPS
-- Include port numbers if using non-standard ports (e.g., `:8083`)
-- The URI must match **exactly** in both CWA and your OAuth provider
+1. **Check OAuth Provider Configuration**: Ensure redirect URI is: `https://your-cwa-domain.com/login/generic/authorized`
+2. **Verify URL Format**: Check for trailing slashes and HTTP vs HTTPS
+3. **Include Port Numbers**: Use non-standard ports (e.g., `:8083`) if applicable
+4. **Set OAuth Redirect Host**: Configure the **OAuth Redirect Host** setting in Admin → Basic Configuration → OAuth:
+   - Use your public CWA URL: `https://your-domain.com`
+   - Required for reverse proxy setups or multiple hostname access
+   - Prevents redirect URI changes between sessions
+5. **Restart CWA**: Changes to OAuth Redirect Host require application restart
+6. **Update Provider**: The URI must match **exactly** in both CWA and your OAuth provider
+
+**Why this happens**: Flask-Dance generates redirect URIs dynamically based on request context. When accessing CWA through different hostnames or after extended periods, the context can change, causing redirect URI mismatches. The OAuth Redirect Host setting forces consistent URI generation.
 
 #### ❌ Users not getting admin privileges
 **Cause**: Group mapping issues or missing group claims
@@ -461,6 +498,7 @@ This transition is generally smoother:
 
 ### Recent Enhancements (v3.1+)
 
+- ✅ **OAuth Redirect Host Setting**: Prevents "invalid redirect URI" errors by ensuring consistent callback URLs across sessions and deployment scenarios
 - ✅ **Auto-Discovery**: OIDC metadata URL support for automatic configuration
 - ✅ **Manual Override**: Checkbox toggle for manual endpoint configuration
 - ✅ **Field Mapping**: Configurable JWT field extraction
