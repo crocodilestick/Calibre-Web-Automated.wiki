@@ -6,6 +6,32 @@
 
 ---
 
+## 🎯 OAuth User Default Permissions
+
+✅ **Fixed in v3.2+**: OAuth users now automatically inherit all default configuration settings configured in CWA's Basic Configuration, ensuring parity with manually created users.
+
+**Default Settings Applied to New OAuth Users:**
+- 📊 **Default Role**: Configured role permissions (unless admin group override applies)
+- 📋 **Sidebar View**: Default sidebar visibility settings (books, series, authors, etc.)
+- 🌍 **Locale**: Default interface language (English, German, French, etc.)
+- 📚 **Default Language**: Default book language filter
+- 🏷️ **Tag Restrictions**: Default allowed/denied tags
+- 📖 **Content Restrictions**: Default allowed/denied column values (categories, publishers, etc.)
+- 🎨 **Theme**: Default CWA theme setting
+- 📱 **Kobo Sync**: Default Kobo integration settings
+
+**How it Works:**
+When a new user logs in via OAuth for the first time, CWA automatically applies all default configuration settings from **Admin Panel** → **Basic Configuration** → **Feature Configuration**. This ensures OAuth users get the same default permissions and interface settings as users created manually by administrators.
+
+**Admin Group Override:**
+If the OAuth user is a member of the configured admin group (set in OAuth configuration), they receive admin role permissions instead of the default role, but all other default settings still apply.
+
+---
+
+## 🔄 Authentication Mode Switchingentication in CWA.
+
+---
+
 ## 🌟 Features Overview
 
 CWA's OAuth implementation provides enterprise-grade authentication with the following features:
@@ -499,6 +525,7 @@ This transition is generally smoother:
 ### Recent Enhancements (v3.1+)
 
 - ✅ **OAuth Redirect Host Setting**: Prevents "invalid redirect URI" errors by ensuring consistent callback URLs across sessions and deployment scenarios
+- ✅ **OAuth Default Permissions**: OAuth users now inherit all default configuration settings (sidebar visibility, locale, language, tags, restrictions) same as manually created users
 - ✅ **Auto-Discovery**: OIDC metadata URL support for automatic configuration
 - ✅ **Manual Override**: Checkbox toggle for manual endpoint configuration
 - ✅ **Field Mapping**: Configurable JWT field extraction
