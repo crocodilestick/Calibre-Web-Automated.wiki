@@ -246,13 +246,15 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 3. **CWA Configuration**:
    ```
-   OAuth Redirect Host: https://your-authentik.com
-   Metadata URL: https://your-authentik.com/application/o/calibre-web-automated/.well-known/openid-configuration
+   OAuth Redirect Host: https://your-cwa-domain.com (your CWA instance URL)
+   Metadata URL: https://your-authentik.com/application/o/calibre-web-automated/.well-known/openid-configuration  
    Client ID: [from Authentik application]
    Client Secret: [from Authentik application]
    Username Field: preferred_username
    Email Field: email
    ```
+
+   **⚠️ Note**: `OAuth Redirect Host` should be your CWA URL, not your Authentik URL!
 
 ### Google OAuth
 
@@ -318,17 +320,27 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 **How to configure**:
 1. Navigate to **Admin Panel** → **Basic Configuration** → **OAuth Settings**
 2. Find the **OAuth Redirect Host** field
-3. Enter your public CWA URL including protocol: `https://your-domain.com`
+3. Enter your **Calibre-Web Automated instance URL** including protocol: `https://your-cwa-domain.com`
 4. Save and restart CWA
+
+**What this setting does**:
+- Forces CWA to use a consistent callback URL when redirecting from OAuth providers
+- The callback URL format becomes: `{OAuth Redirect Host}/login/{provider}/authorized`
+- Example: If you set `https://library.example.com`, the callback becomes `https://library.example.com/login/generic/authorized`
+- This callback URL is what you configure in your OAuth provider's settings
 
 **Example configurations**:
 ```
-✅ Correct: https://library.example.com
-✅ Correct: https://calibre.mydomain.org:8083
-✅ Correct: https://192.168.1.100:8083
-❌ Wrong: library.example.com (missing protocol)
-❌ Wrong: http://library.example.com/path (includes path)
+✅ Correct: https://cwa.example.com (your CWA instance)
+✅ Correct: https://cwa.mydomain.org:8083 (your CWA instance)
+✅ Correct: https://192.168.1.100:8083 (your CWA instance)
+❌ Wrong: https://auth.mydomain.com (OAuth provider domain)
+❌ Wrong: https://keycloak.example.com (OAuth provider domain)  
+❌ Wrong: cwa.example.com (missing protocol)
+❌ Wrong: http://cwa.example.com/path (includes path)
 ```
+
+**⚠️ CRITICAL**: The OAuth Redirect Host must be your **Calibre-Web Automated instance URL**, NOT your OAuth provider's URL!
 
 #### Important Notes:
 - ⚠️ **HTTPS Required**: Most OAuth providers require HTTPS for production deployments

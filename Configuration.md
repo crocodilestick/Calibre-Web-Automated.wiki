@@ -125,7 +125,11 @@ It's possible to sync your kobo reader with Calibre-Web Automated. Configuration
 
 #### Allow Reverse Proxy Authentication
 If you're using this feature, it's assumed that there's no access to the Calibre-Web Automated service without going through the proxy responsible for setting the headers, as it allows for unchallenged login (i.e., it assumes the login challenge happens upstream, in some SSO flow).
-Don't use this setting for "normal" proxying applications. 
+Don't use this setting for "normal" proxying applications.
+
+**NEW**: CWA now supports automatic user creation from reverse proxy authentication. When **Auto-create users from reverse proxy** is enabled, users authenticated by trusted reverse proxies will automatically get accounts created with default permissions. This is ideal for SSO environments with systems like Authelia, Authentik, or Traefik ForwardAuth.
+
+For detailed setup instructions, see: [**Reverse Proxy Authentication Setup Guide**](Reverse-Proxy-Authentication.md) 
 
 ### External binaries
 
@@ -145,7 +149,9 @@ Goodreads no longer allows to create new api tokens. The service will probably b
  
 
 ### Using LDAP for user handling
-The configuration for LDAP login is described [here](https://github.com/janeczku/calibre-web/wiki/LDAP-Login).
+**NEW**: CWA now features enhanced LDAP authentication with automatic user creation capabilities. When **Auto-create users from LDAP** is enabled (default), users authenticated by your LDAP server will automatically get accounts created with default permissions. This provides seamless enterprise integration.
+
+For comprehensive LDAP configuration instructions, see: [**LDAP Authentication Configuration Guide**](LDAP-Authentication.md)
 
 ## UI Configuration:
 
