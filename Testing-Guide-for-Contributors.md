@@ -1,16 +1,30 @@
+````markdown
 # Testing Guide for Contributors
 
-Welcome to the Calibre-Web Automated testing guide! This page will help you understand our testing system and how to contribute tests for new features or bug fixes.
+Welcome to the Calibre-Web Automated testing guide! This comprehensive guide will help you write effective tests for new features and bug fixes.
+
+> **New to testing?** Start with the [Quick Start Guide](Testing-Quick-Start.md) for a 5-minute introduction.
+
+## 📚 Documentation
+
+This is part of a complete testing documentation set:
+
+- **[Testing Overview](Testing-Overview.md)** - Complete testing system overview
+- **[Quick Start Guide](Testing-Quick-Start.md)** - Get running in 5 minutes
+- **[Running Tests](Testing-Running-Tests.md)** - All execution modes and options
+- **[Docker-in-Docker Mode](Testing-Docker-in-Docker-Mode.md)** - Testing in dev containers
+- **[This Guide]** - Writing and contributing tests
+- **[Implementation Status](Testing-Implementation-Status.md)** - Progress tracking
 
 ## Table of Contents
 - [Why We Test](#why-we-test)
 - [Getting Started](#getting-started)
-- [Running Tests](#running-tests)
 - [Test Categories](#test-categories)
 - [Writing Your First Test](#writing-your-first-test)
 - [Common Testing Patterns](#common-testing-patterns)
 - [Testing Checklist for PRs](#testing-checklist-for-prs)
-- [Troubleshooting](#troubleshooting)
+- [Advanced Topics](#advanced-topics)
+- [Getting Help](#getting-help)
 
 ---
 
@@ -24,11 +38,11 @@ CWA is a complex application with:
 - Integration with Calibre CLI tools
 
 **Manual testing is time-consuming and error-prone.** Automated tests help us:
-- Catch bugs before they reach users
-- Prevent regressions when adding new features
-- Give contributors confidence their changes work
-- Speed up the review process
-- Serve as living documentation
+- ✅ Catch bugs before they reach users
+- ✅ Prevent regressions when adding new features
+- ✅ Give contributors confidence their changes work
+- ✅ Speed up the review process
+- ✅ Serve as living documentation
 
 ---
 
@@ -46,7 +60,14 @@ This installs pytest and related testing tools.
 
 ### 2. Verify Installation
 
-Run a quick smoke test to verify everything works:
+Use the interactive test runner:
+
+```bash
+./run_tests.sh
+# Choose option 5 (Quick Test)
+```
+
+Or run a single smoke test:
 
 ```bash
 pytest tests/smoke/test_smoke.py::test_smoke_suite_itself -v
@@ -58,55 +79,22 @@ You should see: ✅ **PASSED**
 
 ```
 tests/
-├── conftest.py              # Shared fixtures (automatic)
+├── conftest.py              # Shared fixtures (bind mount mode)
+├── conftest_volumes.py      # Docker volume mode fixtures
 ├── smoke/                   # Fast sanity checks (~30 seconds)
-│   └── test_smoke.py
+│   └── test_smoke.py        # 13 tests
 ├── unit/                    # Isolated component tests (~2 minutes)
-│   ├── test_cwa_db.py
-│   └── test_*.py
-├── integration/             # Multi-component tests (~10 minutes)
-│   └── (coming soon)
-└── e2e/                     # Full workflow tests (~30 minutes)
-    └── (coming soon)
+│   ├── test_cwa_db.py       # 20 tests
+│   └── test_helper.py       # 63 tests
+├── docker/                  # Container health (~1 minute)
+│   └── test_container_startup.py  # 9 tests
+├── integration/             # Multi-component tests (~3-4 minutes)
+│   └── test_ingest_pipeline.py    # 20 tests
+└── fixtures/                # Sample test data
+    └── sample_books/
 ```
 
----
-
-## Running Tests
-
-### Quick Commands
-
-```bash
-# Run ALL smoke tests (do this before committing!)
-pytest tests/smoke/ -v
-
-# Run ALL unit tests
-pytest tests/unit/ -v
-
-# Run a specific test file
-pytest tests/unit/test_cwa_db.py -v
-
-# Run a specific test function
-pytest tests/unit/test_cwa_db.py::TestCWADBInitialization::test_database_creates_successfully -v
-
-# Run tests matching a pattern
-pytest -k "database" -v
-
-# Run with coverage report
-pytest tests/unit/ --cov=scripts --cov=cps --cov-report=html
-# Then open: htmlcov/index.html
-```
-
-### Understanding Test Output
-
-```python
-tests/smoke/test_smoke.py::test_python_version PASSED     [10%]
-tests/smoke/test_smoke.py::test_flask_app_can_be_imported PASSED [20%]
-```
-
-- ✅ **PASSED** - Test succeeded
-- ❌ **FAILED** - Test failed (check the error message)
-- ⏭️ **SKIPPED** - Test was skipped (usually requires Docker/Calibre)
+**Total**: 125+ working tests
 
 ---
 
