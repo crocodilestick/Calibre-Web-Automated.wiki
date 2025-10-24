@@ -29,23 +29,25 @@ pip install pytest pytest-timeout pytest-flask pytest-mock faker testcontainers
 ./run_tests.sh
 ```
 
-## Custom Port (Optional)
+## Custom Port Configuration
 
-If port 8085 is already in use on your system, you can specify a custom port:
+By default, tests run on **port 8085** to avoid conflicts with production CWA instances (which typically run on port 8083). If you need to use a different port, set the `CWA_TEST_PORT` environment variable:
 
 ```bash
-# Use port 9090 instead
-export CWA_TEST_PORT=9090
+# Run tests on port 9000 instead of 8085
+export CWA_TEST_PORT=9000
 ./run_tests.sh
+
+# Or inline
+CWA_TEST_PORT=9000 ./run_tests.sh
+
+# To use port 8083 (same as production - will conflict if CWA is running)
+CWA_TEST_PORT=8083 ./run_tests.sh
 ```
 
-Or set it inline:
+**Why 8085?** Most users run production CWA on port 8083. Using 8085 for tests allows both to coexist during development without port conflicts.
 
-```bash
-CWA_TEST_PORT=9090 ./run_tests.sh
-```
-
-**Note:** The default test port is 8085 to avoid conflicts with production instances running on 8083.
+**For CI:** The CI environment should set `CWA_TEST_PORT=8083` if needed to match the workflow configuration.
 
 ## Troubleshooting
 
@@ -83,10 +85,10 @@ pyenv local 3.12.3
 
 ## What Gets Tested?
 
-- ✅ **Unit Tests** - Fast, no Docker needed (111 tests)
+- ✅ **Unit Tests** - Fast, no Docker needed (~89 tests)
 - ✅ **Integration Tests** - Docker required (20 tests)  
-- ✅ **Smoke Tests** - Quick environment checks (13 tests)
-- ⚠️ **Docker Tests** - Require running container (9 tests)
+- ✅ **Smoke Tests** - Quick environment checks (10 tests that run, 9 skip without container)
+- ✅ **Docker Tests** - Auto-skip gracefully if no container (5 tests run with container, 4 skip without)
 
 ## Running Specific Tests
 

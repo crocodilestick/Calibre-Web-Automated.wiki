@@ -17,7 +17,7 @@ That's it! The script handles everything else.
 
 You need:
 - ✅ Docker installed and running
-- ✅ Python 3.8+ (usually already available)
+- ✅ Python 3.10+ (3.13 recommended)
 - ✅ Bash shell
 
 **On macOS/Linux:**
@@ -25,7 +25,7 @@ You need:
 # Check Docker
 docker --version
 
-# Check Python
+# Check Python (3.10 minimum, 3.13 recommended)
 python3 --version
 ```
 
@@ -36,12 +36,12 @@ docker --version
 python3 --version
 ```
 
-## 🎯 Quick Test (30 Seconds)
+## 🎯 Quick Test (10 Seconds)
 
 Verify everything works:
 
 ```bash
-# Run smoke tests
+# Run smoke tests (fast, no Docker needed for most)
 pytest tests/smoke/ -v
 ```
 
@@ -49,9 +49,12 @@ Expected output:
 ```
 tests/smoke/test_smoke.py::test_python_version PASSED
 tests/smoke/test_smoke.py::test_flask_app_can_be_imported PASSED
+tests/smoke/test_smoke.py::test_cwa_db_can_be_imported PASSED
 ...
-13 passed in 15.23s ✅
+10 passed, 9 skipped in 2.15s ✅
 ```
+
+**Note:** Some tests will skip if you're not inside a Docker container - this is normal!
 
 ## 🎨 Interactive Test Runner
 
