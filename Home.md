@@ -22,7 +22,8 @@ As **Calibre-Web Automated** is build on top of [**Calibre-Web**](https://github
 - [Resetting Passwords](Reseting-Passwords-(admin-&-user).md)
 
 ### For Developers & Contributors
-- [**Testing Guide for Contributors**](Testing-Guide-for-Contributors.md) ✨ **NEW!**
+- [**Building Custom Docker Images**](Building-Custom-Docker-Images.md)
+- [**Testing Guide for Contributors**](Testing-Guide-for-Contributors.md)
 - [Contributing Translations](Contributing-Translations.md)
 
 ## �🚨 To users planning to deploy via Network Shares (particularly NFS) 🚨
