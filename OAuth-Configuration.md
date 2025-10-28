@@ -185,6 +185,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 | Provider | Group Claim | Configuration Notes |
 |----------|-------------|-------------------|
 | **Keycloak** | `groups` | Configure group mappings in client scopes |
+| **Authelia** | `groups` | Configure group mappings in client scopes |
 | **Authentik** | `ak_proxy.user.groups` or `groups` | Depends on configuration |
 | **Azure AD** | `groups` | Requires group claims configuration |
 | **Google** | `groups` | Requires Google Workspace with group API |
@@ -224,6 +225,50 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
    Username Field: preferred_username
    Email Field: email
    Admin Group: admin
+   ```
+
+### Authelia
+
+1. **Create Client** in your Authelia config:
+   ```
+identity_providers:
+  oidc:
+    clients:
+      ## Calibre-Web-Automated OIDC client
+      - client_id: calibre
+        client_name: Calibre-Web-Automated
+        client_secret: "your-cwa-client-secret"
+        public: false
+        authorization_policy: two_factor
+        require_pkce: false
+        pkce_challenge_method: ''
+        redirect_uris:
+          - "https://your-cwa-domain.com/login/generic/authorized"
+        scopes:
+          - openid
+          - profile
+          - email
+          - groups
+        response_types:
+          - code
+        grant_types:
+          - authorization_code
+        access_token_signed_response_alg: none
+        userinfo_signed_response_alg: none
+        token_endpoint_auth_method: client_secret_basic
+   ```
+   ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
+
+2. **CWA Configuration**:
+   ```
+   Metadata URL: https://[auth-domain]/.well-known/openid-configuration
+   OAuth scopes: openid profile email groups
+   Client ID: calibre
+   Client Secret: [from Authelia client credentials]
+   Username Field: preferred_username
+   Email Field: email
+   Admin Group: admins # Make sure this is correct or else you may be locked out
+   Login Button Text: Authelia
    ```
 
 ### Authentik
