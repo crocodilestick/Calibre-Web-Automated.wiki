@@ -1,4 +1,5 @@
 # 🏷️ Auto-Metadata Fetch System
+**Currently only in :dev version**  
 
 The Auto-Metadata Fetch System automatically enriches newly ingested books with comprehensive metadata from multiple online sources, ensuring your library has complete and accurate book information.
 
