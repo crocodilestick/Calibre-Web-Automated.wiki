@@ -8,7 +8,7 @@ If you've forgotten the password for your `admin` account, follow the steps belo
 
    - `docker exec -it <name-of-your-cwa-container> bash`
 
-2. Then run the following commmand to reset the password for the admin account:
+2. Then run the following command to reset the password for the admin account:
 
    - `python3 /app/calibre-web-automated/cps.py -p /config/app.db -s admin:<your-new-password>`
 
@@ -16,7 +16,7 @@ If you've forgotten the password for your `admin` account, follow the steps belo
 
 ### For users:
 
-Users who have forgotten their passwords can use the **"Forgot Password"** button on the login screen to have a temporary password sent to the email address associtated with the account that can then be used to login and change your forgotten password.
+Users who have forgotten their passwords can use the **"Forgot Password"** button on the login screen to have a temporary password sent to the email address associated with the account that can then be used to login and change your forgotten password.
 
 ![CWA Login Page](https://raw.githubusercontent.com/crocodilestick/Calibre-Web-Automated/refs/heads/main/wiki_images/cwa-login-page.png)
 
