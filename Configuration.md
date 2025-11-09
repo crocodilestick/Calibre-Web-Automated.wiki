@@ -1,4 +1,4 @@
-# Enviroment Variables
+![alt](url)# Enviroment Variables
 
 Enviroment variables can be set in the `enviroment:` section of your docker-compose file. CWA has a number of available enviroment variables that can be used to change it's default behaviour, to tailor it to your specific usecase/ deployment and/or to add or remove functionality:
 
@@ -131,7 +131,6 @@ Tick to enable remote login, i.e. a link that allows user to log in via a differ
 
 **Calibre-Web Automated also adds QR Code functionality on the Magic Link Page!**  
 
-![Magic Link QR Code](images/Magiclink.png)
 
 ### Enable Kobo sync
 It's possible to sync your kobo reader with Calibre-Web Automated. Configuration details are described [here](Kobo-Integration-&-Sync).
