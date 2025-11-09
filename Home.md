@@ -7,24 +7,24 @@ ___
 
 **Hello and welcome to the Calibre-Web Automated Wiki!** We sincerely hope that whatever information or assistance you require you can find here however as the project itself it constantly changing and evolving, so is this wiki. If you see anything that seems wrong, out of date, or missing please let us know either in the [Discord](https://discord.gg/EjgSeek94R), making an issue on the project or even fixing or adding whatever info is wrong or missing yourself!
 
-As **Calibre-Web Automated** is build on top of [**Calibre-Web**](https://github.com/janeczku/calibre-web), many parts of this wiki are borrowed from CW's wiki which covers alot of alot of CWA's core functionality. If you really can't find info on a feature or setting here that you think might be part of the base CW functionality, [check their wiki for info too here](https://github.com/janeczku/calibre-web/wiki). While CWA does chage alot of CW's core functionality, there's still alot that's untouched and you might get lucky.
+As **Calibre-Web Automated** is build on top of [**Calibre-Web**](https://github.com/janeczku/calibre-web), many parts of this wiki are borrowed from CW's wiki which covers a lot of CWA's core functionality. If you really can't find info on a feature or setting here that you think might be part of the base CW functionality, [check their wiki for info too here](https://github.com/janeczku/calibre-web/wiki). While CWA does change a lot of CW's core functionality, there's still a lot that's untouched and you might get lucky.
 
 ## � Wiki Contents
 
 ### For Users
-- [Configuration Guide](Configuration.md)
-- [Authentication & Security](Authentication-Security-Guide.md)
-- [OAuth Configuration](OAuth-Configuration.md)
-- [LDAP Authentication](LDAP-Authentication.md)
-- [Kobo Integration & Sync](Kobo-Integration-&-Sync.md)
-- [Auto-Metadata Fetch System](Auto-Metadata-Fetch-System.md)
-- [Enhanced Ingest System](Enhanced-Ingest-System.md)
-- [Resetting Passwords](Reseting-Passwords-(admin-&-user).md)
+- [Configuration Guide](Configuration)
+- [Authentication & Security](Authentication-Security-Guide)
+- [OAuth Configuration](OAuth-Configuration)
+- [LDAP Authentication](LDAP-Authentication)
+- [Kobo Integration & Sync](Kobo-Integration-&-Sync)
+- [Auto-Metadata Fetch System](Auto-Metadata-Fetch-System)
+- [Enhanced Ingest System](Enhanced-Ingest-System)
+- [Resetting Passwords](Reseting-Passwords-(admin-&-user))
 
 ### For Developers & Contributors
-- [**Building Custom Docker Images**](Building-Custom-Docker-Images.md)
-- [**Testing Guide for Contributors**](Testing-Guide-for-Contributors.md)
-- [Contributing Translations](Contributing-Translations.md)
+- [**Building Custom Docker Images**](Building-Custom-Docker-Images)
+- [**Testing Guide for Contributors**](Testing-Guide-for-Contributors)
+- [Contributing Translations](Contributing-Translations)
 
 ## �🚨 To users planning to deploy via Network Shares (particularly NFS) 🚨
 
