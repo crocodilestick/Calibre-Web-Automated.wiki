@@ -23,14 +23,14 @@ Each method includes comprehensive security measures and follows industry best p
 
 ### Core Security Features
 
-✅ **Input Validation**: All user inputs validated and sanitized
-✅ **SQL Injection Protection**: Parameterized queries and ORM protection
-✅ **Session Security**: Secure session management with proper timeouts
-✅ **Password Security**: Secure hashing and storage (bcrypt)
-✅ **CSRF Protection**: Cross-site request forgery prevention
-✅ **XSS Protection**: Cross-site scripting prevention
-✅ **Audit Logging**: Comprehensive authentication event logging
-✅ **Error Handling**: Secure error handling without information disclosure
+✅ **Input Validation**: All user inputs validated and sanitized  
+✅ **SQL Injection Protection**: Parameterized queries and ORM protection  
+✅ **Session Security**: Secure session management with proper timeouts  
+✅ **Password Security**: Secure hashing and storage (bcrypt)  
+✅ **CSRF Protection**: Cross-site request forgery prevention  
+✅ **XSS Protection**: Cross-site scripting prevention  
+✅ **Audit Logging**: Comprehensive authentication event logging  
+✅ **Error Handling**: Secure error handling without information disclosure  
 
 ### Security Architecture
 
@@ -149,7 +149,7 @@ Each method includes comprehensive security measures and follows industry best p
 
 ## 🔐 Auto-User Creation Security
 
-All authentication methods support automatic user creation with built-in security measures:
+All authentication methods support automatic user creation if enabled the following with built-in security measures:
 
 ### Security Controls
 
@@ -195,7 +195,7 @@ All authentication methods support automatic user creation with built-in securit
 
 ### Key Security Metrics
 
-Monitor these security indicators:
+Monitor these security indicators that show up in logs as they can be indicators of user's accounts being compromised:
 
 **Authentication Events**:
 - Failed login attempts by IP/user
@@ -205,8 +205,7 @@ Monitor these security indicators:
 
 **Account Management**:
 - New user account creation frequency
-- Permission changes and escalations
-- Account lockout events
+- Permission changes on accounts
 - Password reset requests
 
 **System Security**:
@@ -236,49 +235,43 @@ Database error during authentication: [error_details]
 ---
 
 ## 🛠️ Security Hardening Checklist
-
+**Make sure to enable the following for hardened security**
 ### Network Security
 
 ```
-☐ CWA runs behind HTTPS reverse proxy
-☐ Direct HTTP access disabled
-☐ Firewall rules restrict access to CWA ports
-☐ Network segmentation implemented
-☐ VPN required for administrative access
-☐ Regular network security scans performed
+☐ Run CWA behind an HTTPS reverse proxy
+☐ Disabled direct HTTP access
+☐ Firewall rules to restrict access to CWA ports outside of the proxy
+☐ Implement Network segmentation
+☐ Perform regular network security scans
 ```
 
 ### Application Security
 
 ```
-☐ Strong admin passwords configured
-☐ Default passwords changed
-☐ Debug logging disabled in production
-☐ Error pages don't reveal system information
-☐ File upload restrictions configured
-☐ Regular security updates applied
+☐ Set strong admin passwords
+☐ Change all Default passwords
+☐ Disable debug logging in production servers
+☐ Configure file upload restrictions
+☐ Apply regular security updates to the host system
 ```
 
 ### Authentication Security
 
 ```
-☐ Multi-factor authentication implemented (via OAuth/proxy)
-☐ Session timeouts configured appropriately
-☐ Password policies enforced
-☐ Account lockout policies enabled
-☐ OAuth client secrets rotated regularly
-☐ LDAP service accounts use minimal permissions
+☐ Enable Multi-factor authentication (via OAuth/proxy method)
+☐ Enforce password policies
+☐ OAuth client secrets rotated regularly (if using OAuth)
+☐ LDAP service accounts use minimal permissions (if using LDAP)
 ```
 
 ### Monitoring and Auditing
 
 ```
-☐ Authentication event logging enabled
-☐ Log analysis and alerting configured
+☐ Enable Access log and check regularly
+☐ Regularly check logfile
 ☐ Regular security reviews scheduled
-☐ Incident response procedures documented
-☐ Backup and recovery procedures tested
-☐ Security metrics dashboard implemented
+☐ Backup and recovery procedures in place
 ```
 
 ---
@@ -373,9 +366,9 @@ Based on comprehensive security analysis of CWA's authentication system:
 
 ### Documentation References
 
-- [OAuth Security Best Practices](OAuth-Configuration.md#security-best-practices)
-- [LDAP Security Configuration](LDAP-Authentication.md#security-best-practices)
-- [Reverse Proxy Security](Reverse-Proxy-Authentication.md#security-best-practices)
+- [OAuth Security Best Practices](OAuth-Configuration#security-best-practices)
+- [LDAP Security Configuration](LDAP-Authentication#security-best-practices)
+- [Reverse Proxy Security](Reverse-Proxy-Authentication#security-best-practices)
 
 ### External Security Resources
 
