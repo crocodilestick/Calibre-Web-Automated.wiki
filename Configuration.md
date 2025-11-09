@@ -33,7 +33,11 @@ The configuration can be changed as admin in the admin panel under **Basic Confi
 - If there are **multiple existing `metadata.db` files** in the `/calibre-library` dir, **CWA will automatically mount the largest of those libraries**
 - CWA doesn't currently support switching between multiple libraries but this functionality is planned for future versions
 
-<!-- With all installed G Drive dependencies a checkbox **Use Google Drive?** will show up. The further configuration steps for the G Drive integration are described [here](https://github.com/janeczku/calibre-web/wiki/G-Drive-Setup#using-google-drive-integration)  -->
+#### _Split Library Functionality_:
+
+- **Separate Book Files from Library** This is if you want to have your `metadata.db` in a different location from the library files, essential for when using a network mounted library location. When selected choose where the `.epub` files are stored.  
+*Note: `metadata.db` must be in `/calibre-library` the new location can be whatever path is passed to the container where the `.epub` files are stored* 
+- **Use Google Drive?** The further configuration steps for the G Drive integration are described [here](G-Drive-Setup#using-google-drive-integration)
 
 ## Basic Configuration:
 
@@ -62,17 +66,20 @@ For the virtual host configurations for both Nginx and Apache, see these gists:
 
 Just replace `read.your.site` with the actual subdomain of your website. Subdirectories may work, but it hasn't been tested.
 
+<!--
+NOTE: This is for if running locally with a systemd service setup not a Docker container
 To set `calibre-web` to listen to localhost, start the command with `-i 127.0.0.4`
 
 To do this via the systemd service:
 
 * Edit `/etc/systemd/system/multi-user.target.wants/calibre-web.service`
 * Change to `ExecStart=/usr/lib/calibre-web/cps.py -i 127.0.0.4`
-* `sudo systemctl daemon-reload; sudo systemctl restart calibre-web`
+* `sudo systemctl daemon-reload; sudo systemctl restart calibre-web` -->
 
 
-<!-- #### Update Channel
-Calibre-Web provides 2 types of update. The Stable channel updates you less frequent from stable release to stable release. All releases are tested on a good base and are made for normal day use. The stable channel is the default setting.\
+#### Update Channel
+The options here don't change anything when run as a docker container and are a holdover from Calibre-Web and running as a native application with a systemd service
+<!-- Calibre-Web provides 2 types of update. The Stable channel updates you less frequent from stable release to stable release. All releases are tested on a good base and are made for normal day use. The stable channel is the default setting.\
 The nightly mode includes new features latest bugfixes, and of course newest bugs. It's only recommended to use the nightly channel if you suffer from a certain bug fixed or if you want to be on the leading edge of technology. -->
 
 #### Trusted Hosts
@@ -96,9 +103,13 @@ If activated Calibre-Web Automated logs every request to the server in a separat
 #### Convert non-English characters in title and author while saving to disk:
 In the default behavior Calibre-Web Automated converts all title and author names for saving to disk to their phonetic ASCII representation. To avoid this (especially for CJK-Languages) and keep the unicode characters uncheck this setting. 
 
+#### Embed Metadata to Ebook File on Download/Conversion/e-mail (needs Calibre/Kepubify binaries)
+Tick this to embed all metadata into the `.epub` files for ebooks when doing a conversion, download, Kobo Sync, or email to Kindle/other e-reader.  
+This ensures that the Title, Author, Series, Description, Tags, Cover Art, etc. that is set in CWA is also shown on the downloaded file and will be present no matter where the file is read.
+
 ### Enable Uploading:
 Tick to enable uploading of PDF, kepub, epub, FB2, TXT, Mobi, AZW, AZW3, HTML, RTF, ODT, DJVU, PRC, DOC, DOCX, MP3, M4A, M4B, CBR, CBZ, and CBT files. The allowed file formats can be changed by editing the **Allowed Upload Fileformats** list. If imagemagick library is installed, covers can be extracted from some (PDF, epub, CBT, CBZ) of the uploaded file formats. With installed rarfile covers from cbr files can be extracted also. If a language viewing restriction is applied while uploading the book, book language is automatically set to this language to allow the user to view the recently uploaded book. 
-Books can also be uploaded using drag and drop. Just drag your files to the main area of Calibre-Web Automated, the shelf order page is excludes, all other pages work. Uploading more than one file at a time is also possible. 
+Books can also be uploaded using drag and drop. Just drag your files to the main area of Calibre-Web Automated, the shelf order page is excluded, all other pages work. Uploading more than one file at a time is also possible. 
 
 ### Enable anonymous browsing:
 Tick to allow not logged-in users to browse the catalogue, anonymous user permissions can be changed as admin (showing up as "Guest" user in admin section)
@@ -118,26 +129,12 @@ Tick to enable remote login, i.e. a link that allows user to log in via a differ
 
 **On your ebook reader (or any other device you want to get logged in) you click on Magic Link**. Afterwards you log in on you desktop computer with the account you want to get logged in on the reader and afterwards you enter the generated magic link (visible on your ebook reader) in the desktop computer. Magically after one or two seconds you are logged in on the ebook reader, too.
 
-**Calibre-Web Automated also adds QR Code functionality on the Magic Link Page!**
+**Calibre-Web Automated also adds QR Code functionality on the Magic Link Page!**  
 
-#### Enable Kobo sync
-It's possible to sync your kobo reader with Calibre-Web Automated. Configuration details are described [here](https://github.com/janeczku/calibre-web/wiki/Kobo-Integration).
+![Magic Link QR Code](images/Magiclink.png)
 
-#### Allow Reverse Proxy Authentication
-If you're using this feature, it's assumed that there's no access to the Calibre-Web Automated service without going through the proxy responsible for setting the headers, as it allows for unchallenged login (i.e., it assumes the login challenge happens upstream, in some SSO flow).
-Don't use this setting for "normal" proxying applications.
-
-**NEW**: CWA now supports automatic user creation from reverse proxy authentication. When **Auto-create users from reverse proxy** is enabled, users authenticated by trusted reverse proxies will automatically get accounts created with default permissions. This is ideal for SSO environments with systems like Authelia, Authentik, or Traefik ForwardAuth.
-
-For detailed setup instructions, see: [**Reverse Proxy Authentication Setup Guide**](Reverse-Proxy-Authentication.md) 
-
-### External binaries
-
-#### Path to Calibre Binaries
-CWA uses Calibre's CLI tools to perform many of it's functions. Unlike with stock Calibre-Web, **Calibre and it's binaries are included with Calibre-Web Automated**, meaning you never need to touch this setting.
-
-#### Path to Kepubify E-Book Converter
-Just like the Calibre binaries, the Kepubify binaries are also included with Calibre-Web Automated and don't need to be added manually.
+### Enable Kobo sync
+It's possible to sync your kobo reader with Calibre-Web Automated. Configuration details are described [here](Kobo-Integration-&-Sync).
 
 ### Using Goodreads integration
 This menu only shows up if the optional dependencies "goodreads" and "python-Levenshtein" are installed.
@@ -146,12 +143,59 @@ You need to have an API key with goodreads (www.goodreads.com) to use the featur
 
 Currently, showing authors information are supported (view books by author).\
 Goodreads no longer allows to create new api tokens. The service will probably be discontinued sooner or later, so this feature will not be expanded.\
- 
+
+### Enable Hardcover Sync
+This allows the Kobo Sync to send the reading progress of synced books to your Hardcover.app account.  
+The Hardcover API Key below should be the same as the one used in the HARDCOVER_TOKEN in the `docker-compose.yml`  
+Once selected the **Sync Kobo read progress to Hardcover (Requires API key per user)** appears under the **Enable Kobo Sync** option
+
+### Allow Reverse Proxy Authentication
+If you're using this feature, it's assumed that there's no access to the Calibre-Web Automated service without going through the proxy responsible for setting the headers, as it allows for unchallenged login (i.e., it assumes the login challenge happens upstream, in some SSO flow).
+Don't use this setting for "normal" proxying applications.
+
+**NEW**: CWA now supports automatic user creation from reverse proxy authentication. When **Auto-create users from reverse proxy** is enabled, users authenticated by trusted reverse proxies will automatically get accounts created with default permissions. This is ideal for SSO environments with systems like Authelia, Authentik, or Traefik ForwardAuth.
+
+For detailed setup instructions, see: [**Reverse Proxy Authentication Setup Guide**](Reverse-Proxy-Authentication) 
 
 ### Using LDAP for user handling
 **NEW**: CWA now features enhanced LDAP authentication with automatic user creation capabilities. When **Auto-create users from LDAP** is enabled (default), users authenticated by your LDAP server will automatically get accounts created with default permissions. This provides seamless enterprise integration.
 
-For comprehensive LDAP configuration instructions, see: [**LDAP Authentication Configuration Guide**](LDAP-Authentication.md)
+For comprehensive LDAP configuration instructions, see: [**LDAP Authentication Configuration Guide**](LDAP-Authentication)
+
+### External binaries
+
+#### Path to Calibre Binaries
+CWA uses Calibre's CLI tools to perform many of it's functions. Unlike with stock Calibre-Web, **Calibre and it's binaries are included with Calibre-Web Automated**, meaning you never need to touch this setting.  
+If it is unpopulated make sure it is set to `/usr/bin`
+
+#### Calibre E-Book Converter Settings
+This is fine left blank, however if you are noticing issues with converting between file types check the [Calibre ebook-convert documentation](https://manual.calibre-ebook.com/generated/en/ebook-convert.html) for the flags to add that fix the issues you are having
+
+#### Path to Kepubify E-Book Converter
+Just like the Calibre binaries, the Kepubify binaries are also included with Calibre-Web Automated and don't need to be added manually.  
+If it is unpopulated make sure it is set to `/usr/bin/kepubify`
+
+#### Location of Unrar binary
+Just like the Calibre binaries, the unrar binaries are also included with Calibre-Web Automated and don't need to be added manually.  
+If it is unpopulated make sure it is set to `/usr/bin/unrar`
+
+### Security Settings
+
+#### Limit failed login attempts
+This requires another tool that monitors login attempts and locks accounts that have failed often, see [OAuth-Configuration](OAuth-Configuration)
+
+#### Check if the file extensions matches file content on upload
+This will check the files uploaded to ensure their mime type matches the extension `epub` for `.epub` etc.  
+If it doesn't match it will drop the file rather than ingest it.
+
+#### Session Protection
+Can select Strong or Basic
+
+#### User Password Policy
+If enabled will enforce requirements for user's passwords in additional options that appear  
+Here you can set the minimum length, and which characters are required  
+
+![User Password Policy Options](images/Userpasswordpolicy.png)
 
 ## UI Configuration:
 
@@ -161,16 +205,19 @@ For comprehensive LDAP configuration instructions, see: [**LDAP Authentication C
 The title of the instance of Calibre-Web Automated can be changed (useful if you are having more than on instance running). The name is shown in  the upper left corner of the web page. (Calibre-Web Automated by default)
 
 #### Books per page
-Limits the number of book covers shown on one page (and the number of books loading during the infinite scrolling mode). To prevent the infinite scrolling mode set the "Books per page" to a number displayed on one page in your browser. In this case you will see pagination information on the top of the page.
+Limits the number of book covers shown on one page (and the number of books loading during the infinite scrolling mode). To prevent the infinite scrolling mode set the "Books per page" to a number displayed on one page in your browser. In this case you will see pagination information on the top of the page.  
+**Supported options:** positive integer between 1 and 200
 
 #### No. of random books
-Limits the number of books showing up in the random books section. To deactivate the feature untick the "Show random books in detail view" on the user's settings page.
+Limits the number of books showing up in the random books section. To deactivate the feature untick the "Show random books in detail view" on the user's settings page.  
+**Supported options:** positive integer between 1 and 200
 
 #### No. of Authors to Display before hiding
 If books having many authors, cover view pages can be very confusing. Therefore, it's possible to limit the number of authors shown in this case. Entering a zero deactivates this feature and all authors are shown.
 
 #### Theme
-Currently Calibre-Web Automated supports two theme, the Standard dark Caliblur! Plex-like theme, and the classic stock Calibre-Web light one.
+Currently Calibre-Web Automated supports two theme, the Standard dark Caliblur! Plex-like theme, and the classic stock Calibre-Web light one.  
+If using [Theme-Park theming](https://docs.theme-park.dev/themes/calibreweb/) this must be set to Caliblur! Dark Theme to take effect
 
 #### Regular expression for ignoring columns and Link read/unread status to Calibre column
 If you're having a Boolean custom column in Calibre you can use it as a "global" read/unread status (only useful in single user environments) In this case you can select this column in the Link read status. After saving the Read/Unread selection on each book is read from this column and also saved to this field in the calibre-database. Furthermore you should Enter this column name to the "Regular expression for ignoring columns", so the column isn't showing up twice in Calibre-Web Automated.\
@@ -197,7 +244,9 @@ Calibre stores internally the title and a "sorted title". Title often starting w
 
 ### Default settings and visibility for new users
 The options selected in this section define the access rights and visibility new users having upon registering, and the default settings for newly created users by the admin (can be changed during initial creation, or later by admins).
-The visibility (except Visibility Restriction settings) can be changed by the users themselves later on. The Guest user (User for anonymous access) is an except from this, only admins can change the visibility for the Guest user. 
+The visibility (except Visibility Restriction settings) can be changed by the users themselves later on. The Guest user (User for anonymous access) is an except from this, only admins can change the visibility for the Guest user.  
+To allow users to sync to Kobo or read on an OPDS reader ensure `Allow Downloads` is selected  
+To allow users to read in the web UI ensure `Allow eBook Viewer` is selected
 
 #### Visibility Restrictions based on Calibre Custom Column
 You can allow and deny the visibility of books based on the content of the Custom Column selected by `View Restriction based on Calibre Custom Column` setting. You can define a default Visibility in the `Default Visibility for New Users` section. Admins can change their own visibility restrictions on their own user settings page. Allowed column types are "Text, column shown in the Tag Browser" and "Comma separated text"  You can restrict the visibility to only certain entries in this column (like user is only allowed to view books with entry "Kids") by allowing this Column entry, or exclude certain entries (like user is not allowed to view books with entry "Adult"). Allowing and denying content based on Custom Columns can be combined and can also be combined with restricts based on tags.
@@ -208,4 +257,3 @@ You can allow and deny the visibility of books based on `tags`. You can define a
 
 # eBook Viewer and eBook Download
 The integrated eBook viewer is available for pdf, epub, djvu, txt and cbr, cbz and cbt files. The option is showing up if user has the right to `View Ebooks`. If you are upgrading from older versions, it might be possible that the admin user lost the right to download or view books.
-
