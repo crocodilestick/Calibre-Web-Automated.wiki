@@ -137,6 +137,9 @@ The behavior depends on your sync mode:
 - Tags and series information maintained
 - Publication dates and ratings supported
 
+### Hardcover Sync
+Provided there is a `hardcover-slug` for the synced books, and there is a Hardcover API key in the user profile; each sync from your Kobo to your server will also update the read status of said books to your [Hardcover.app](https://hardcover.app) account.
+
 ## 🚨 Troubleshooting
 
 ### Common Issues
