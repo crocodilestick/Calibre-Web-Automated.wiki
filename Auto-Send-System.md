@@ -1,4 +1,5 @@
 # 📚 Auto-Send System
+**Currently only in :dev version**
 
 The Auto-Send System automatically delivers newly ingested books to users' eReaders via email, eliminating the need for manual downloads and transfers.
 
