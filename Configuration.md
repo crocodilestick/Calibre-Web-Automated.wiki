@@ -10,6 +10,7 @@ Enviroment variables can be set in the `enviroment:` section of your docker-comp
 | `NETWORK_SHARE_MODE` | `DEFAULT:False` (optional) | On network shares (NFS/SMB), filesystem events can be unreliable or unavailable. When NETWORK_SHARE_MODE=true is set, CWA switches the ingest and metadata watcher services to a polling-based watcher that periodically scans for changes. This improves reliability on NAS/network mounts at the cost of slightly higher I/O and up to a few seconds of latency |
 | `CWA_WATCH_MODE` | `DEFAULT:inotify` (optional) | On **Docker Desktop** (Windows/macOS), the container runs on a LinuxKit/WSL2 VM and host-mounted paths may not propagate inotify events reliably. **CWA auto-detects Docker Desktop at startup and prefers the same polling watcher for reliability.** - **Advanced:** You can also force polling regardless of share mode by setting `CWA_WATCH_MODE=poll` |
 | `DISABLE_LIBRARY_AUTOMOUNT` | `DEFAULT:False` (optional) | Skip the automatic library detection/mount at startup. When enabled, the auto-library service will not run. |
+| `SMTP_ALLOW_UNVERIFIED_SSL` | `DEFAULT:False` (optional) | Set to `True` or `1` to disable strict SSL verification for SMTP servers. This is useful if your mail server uses self-signed certificates or if you are in a development environment. |
 
 # Run-time Configuration Options
 
