@@ -19,7 +19,7 @@ As **Calibre-Web Automated** is build on top of [**Calibre-Web**](https://github
 - [Kobo Integration & Sync](Kobo-Integration-&-Sync)
 - [Auto-Metadata Fetch System](Auto-Metadata-Fetch-System)
 - [Enhanced Ingest System](Enhanced-Ingest-System)
-- [Resetting Passwords](Reseting-Passwords-(admin-&-user))
+- [Resetting Passwords](Resetting-Passwords-(admin-&-user))
 
 ### For Developers & Contributors
 - [**Building Custom Docker Images**](Building-Custom-Docker-Images)

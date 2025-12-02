@@ -28,7 +28,7 @@ If the OAuth user is a member of the configured admin group (set in OAuth config
 
 ---
 
-## 🔄 Authentication Mode Switchingentication in CWA.
+## 🔄 Authentication Mode Switching
 
 ---
 
