@@ -340,6 +340,33 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 ---
 
+## 🔗 Linking Existing Accounts
+
+If you have an existing CWA account (username/password) and want to use OAuth login, you must link your account to the OAuth provider. This is especially critical if you plan to **Disable Standard Login**, as you will be locked out if your account is not linked!
+
+### How to Link Your Account
+
+1. **Log in** to CWA using your standard username and password.
+2. Click on your **Profile** icon in the top right corner.
+3. In the **Profile** page, look for the **"Link to [Provider Name]"** button (e.g., "Link to Google", "Link to Generic OAuth").
+4. Click the button to initiate the OAuth flow.
+5. Authenticate with your provider.
+6. Once successful, your account is linked. You can now log in using the OAuth button on the login page.
+
+### ⚠️ Important: Before Disabling Standard Login
+
+**DO NOT disable "Standard Login" until you have verified that your admin account is successfully linked to an OAuth provider.**
+
+If you disable standard login without linking your account:
+1. You will not be able to log in with your username/password.
+2. You will not be able to log in with OAuth (because it's not linked).
+3. You will be **locked out** of your instance.
+
+**Recovery from Lockout:**
+If you accidentally lock yourself out, you will need to manually re-enable standard login by editing the database directly.
+
+---
+
 ## 🧪 Testing & Troubleshooting
 
 ### 🔗 Callback/Redirect URI Configuration
@@ -459,9 +486,9 @@ CWA provides two testing methods:
 **Cause**: OAuth user exists but isn't linked to a CWA user account
 **Solution**:
 - This typically happens when public registration is disabled
-- Admin users need to manually create accounts for OAuth users
-- Consider enabling public registration temporarily to allow OAuth user creation
-- Link existing accounts by logging in with standard auth, then linking OAuth in profile settings
+- **For existing users**: Log in with standard auth, go to Profile, and click "Link to [Provider]" (see [Linking Existing Accounts](#-linking-existing-accounts))
+- **For new users**: Admin users need to manually create accounts for OAuth users first, or enable public registration temporarily
+- **Emergency**: If you are locked out, you may need to re-enable standard login or public registration via database edits
 
 #### ❌ "Failed to log in with Generic OAuth"
 **Cause**: General OAuth authentication failure
