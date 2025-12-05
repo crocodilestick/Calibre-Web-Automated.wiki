@@ -1,6 +1,6 @@
 # CWA's Integrations with Kobo ❤️
 
-Calibre-Web Automated (CWA) provides comprehensive integration with Kobo e-readers, allowing you to sync your library, reading progress, and manage your collection directly from your device. This guide covers both user setup and developer implementation details.
+Calibre-Web Automated (CWA) integrates with Kobo e-readers, allowing you to sync your library, [reading progress](#reading-progress-sync), and manage your collection directly from your device. This guide covers both user setup and [information for developers](#developer-information).
 
 ## 🚀 Quick Start
 
@@ -16,14 +16,14 @@ Calibre-Web Automated (CWA) provides comprehensive integration with Kobo e-reade
 1. **Enable Kobo Sync**
    - Navigate to **Admin** → **Basic Configuration** → **Feature Configuration**
    - Check "Enable Kobo sync"
-   - Optionally enable "Proxy unknown requests to Kobo Store" for additional functionality
+   - Optionally, enable ["Proxy unknown requests to Kobo Store"](#proxy-unknown-requests-to-kobo-store) if you want to use CWA *and* the Kobo Store
    - Save settings
 
 2. **User Permissions**
    - Users need "Download" permission to sync with Kobo devices
-   - Optionally grant "Sync only books in selected shelves with Kobo" for advanced users
+   - Optionally, enable ["Sync only books in selected shelves with Kobo"](#sync-modes) to limit which books are synced
 
-## 📱 User Setup
+## User Setup
 
 ### Step 1: Generate Kobo Authentication Token
 
@@ -35,21 +35,17 @@ Calibre-Web Automated (CWA) provides comprehensive integration with Kobo e-reade
 
 ### Step 2: Configure Your Kobo Device
 
-#### Method 1: Direct File Edit (Recommended)
+Set the `api_endpoint` key in `[OneStoreServices]` to your generated auth URL.
+
 1. Connect your Kobo to a computer via USB
 2. Navigate to `.kobo/Kobo/` folder on your device
 3. Open `Kobo eReader.conf` in a text editor
-4. Add the following line under the `[Service]` section:
+4. Find the `[OneStoreServices]` section, or add it if it is not there.
+5. Edit the `api_endpoint` key under the `[OneStoreServices]` section, or add it if it is not there:
    ```
-   api_endpoint=https://your-server.com/your-auth-token/v1/library/sync
+   [OneStoreServices]
+   api_endpoint=https://yourserver.example/kobo/<your-auth-token>
    ```
-5. Save and safely eject your Kobo
-
-#### Method 2: Via Kobo Web Browser (Alternative)
-1. Open the web browser on your Kobo
-2. Navigate to your CWA instance
-3. Log in and generate the auth URL as above
-4. The configuration should be applied automatically
 
 ### Step 3: Initial Sync
 
@@ -58,18 +54,20 @@ Calibre-Web Automated (CWA) provides comprehensive integration with Kobo e-reade
 3. The initial sync will begin automatically
 4. Check your library - CWA books should appear
 
-## 📚 Understanding Sync Modes
+## Sync Modes
 
-### Full Library Sync (Default)
-- **Behavior**: All books in your CWA library are synced to your Kobo
-- **Use Case**: Best for users who want their entire library available
-- **Archive Behavior**: Books deleted from Kobo are moved to "Archived Books" in CWA
+| Feature                          | Full Library Sync (Default)                           | Shelf-Only Sync                              |
+|----------------------------------|-------------------------------------------------------|----------------------------------------------|
+| **Use case**                     | Having your entire library on the Kobo                | Curated syncing of selected books            |
+| **Books synced**                 | All books in CWA library                              | Only books in designated "Kobo Sync" shelves |
+| **Setup**                        | Unselect "Sync only books in selected shelves"        | Select "Sync only books in selected shelves" |
+| **Deletion on Kobo**             | Archives the book in CWA                              | Unsyncs the book but does not archive        |
+| **Removal from Kobo collection** | Removes book from shelf in CWA                        | Removes book from CWA shelf and Kobo         |
+| **Removal from CWA shelf**       | Removes book from Kobo collection, book stays on Kobo | Removes book from Kobo                       |
+| **Archiving in CWA**             | Removes book from Kobo                                | Removes book from Kobo                       |
 
-### Shelf-Only Sync (Advanced)
-- **Behavior**: Only books in designated "Kobo Sync" shelves are synced
-- **Use Case**: Curated syncing for users who want selective content
-- **Setup**: Enable "Sync only books in selected shelves with Kobo" in user settings
-- **Archive Behavior**: Books deleted from Kobo are simply unsynced (not archived)
+Public shelves created by other users are not considered for shelf-only sync. Only shelves owned by the user performing the sync are used.
+
 
 #### Setting Up Shelf-Only Sync
 
@@ -120,6 +118,10 @@ The behavior depends on your sync mode:
 - Go to **Settings** → **Sync and Share** → **Sync Now** on your Kobo
 - Or simply connect to WiFi if auto-sync is enabled
 
+## Proxy unknown requests to Kobo Store
+
+If enabled, CWA will pass requests to the Kobo Store if they cannot be handled from your CWA library. This lets you use your CWA library and the normal Kobo Store features at the same time. If not enabled, CWA will ignore requests for books that are not in your CWA library or functionality that is not supported.
+
 ## 🔧 Advanced Features
 
 ### Format Conversion
@@ -165,12 +167,47 @@ Provided there is a `hardcover-slug` for the synced books, and there is a Hardco
 - Verify user permissions
 - Try manual sync from device
 
+**Books appear in Kobo but covers do not appear**
+
+Check the value of `image_host` in `Kobo eReader.conf`. It should be a URL like `https://yourserver.example` that is accessible over the network from your Kobo. If it looks like `https://yourserver.example:8083`, but your CWA server's external address is actually `https://yourserver.example`, try this:
+
+- For troubleshooting, edit the keys in `Kobo eReader.conf`. Reboot your Kobo after making changes, reconnect to WiFi, and check if covers appear.
+    ```
+    image_host=https://yourserver.example:443
+    image_url_quality_template=https://yourserver.example:443/kobo/0a3b03aecafebabef27ff99d1b33f/{ImageId}/{width}/{height}/isGreyscale/image.jpg
+    image_url_template=https://yourserver.example:443/kobo/0a3b03aecafebabef27ff99d1b33f/{ImageId}/{width}/{height}/false/image.jpg
+    ```
+- When you get it working, change the value of `Server External Port (for port forwarded API calls)` in CWA's **Admin** → **Basic Configuration** to match the port you used in the `Kobo eReader.conf` file. On your next sync, CWA will update the `image_host` and URL templates on your Kobo automatically.
+
+If you have fixed it and covers are working, but book downloads are not working, go to **User Settings** and choose "Force Full Sync". On the next sync, CWA will send the correct download URLs for all books to your Kobo.
+
+The situation is more complicated if you are using a reverse proxy or SSL termination (such as Cloudflare) in front of CWA. In that case, you can also try:
+
+- Using `80` or `443` as the Server External Port (try 80 even if you are using https)
+- Turn off "Proxy unknown requests to Kobo Store" in CWA Admin settings, see what happens
+- Check [Calibre-Web Kobo Integration Documentation](https://github.com/janeczku/calibre-web/wiki/Kobo-Integration) for more ideas
+
+**Sync timeouts, especially with a tunnel or reverse proxy**:
+
+Verifying whether your Kobo can reach the `api_endpoint` URL is a good first step. This cuts your troubleshooting in half: if the Kobo cannot reach the URL, the problem is network-related; if it can, the problem is likely on the CWA side. Try this:
+
+1. Add your `/v1/initialization` endpoint to the Kobo Auth URL, e.g. `https://yourserver.example/kobo/your-auth-token/v1/initialization`
+2. Set that URL as the homepage in your Kobo's web browser in `Kobo eReader.conf`:
+   ```
+   [Browser]
+   homepage=https://yourserver.example/kobo/your-auth-token/v1/initialization
+   ```
+3. Open the browser on your Kobo and see if it can load the page. You should see a JSON response with settings similar to the `[OneStoreServices]` section of your `Kobo eReader.conf`.
+
 ### Reset Sync Status
+
 If you need to reset your sync status:
 1. Admin can force full sync in user settings
 2. Or delete auth token and regenerate
 
-## 🛠️ Developer Information
+--
+
+## Developer Information
 
 ### API Endpoints
 
