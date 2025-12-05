@@ -46,6 +46,7 @@ Set the `api_endpoint` key in `[OneStoreServices]` to your generated auth URL.
    [OneStoreServices]
    api_endpoint=https://yourserver.example/kobo/<your-auth-token>
    ```
+6. Save and safely eject your Kobo
 
 ### Step 3: Initial Sync
 
