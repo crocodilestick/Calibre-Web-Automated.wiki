@@ -57,17 +57,20 @@ Set the `api_endpoint` key in `[OneStoreServices]` to your generated auth URL.
 
 ## Sync Modes
 
-| Feature                          | Full Library Sync (Default)                           | Shelf-Only Sync                              |
-|----------------------------------|-------------------------------------------------------|----------------------------------------------|
-| **Use case**                     | Having your entire library on the Kobo                | Curated syncing of selected books            |
-| **Books synced**                 | All books in CWA library                              | Only books in designated "Kobo Sync" shelves |
-| **Setup**                        | Unselect "Sync only books in selected shelves"        | Select "Sync only books in selected shelves" |
-| **Deletion on Kobo**             | Archives the book in CWA                              | Unsyncs the book but does not archive        |
-| **Removal from Kobo collection** | Removes book from shelf in CWA                        | Removes book from CWA shelf and Kobo         |
-| **Removal from CWA shelf**       | Removes book from Kobo collection, book stays on Kobo | Removes book from Kobo                       |
-| **Archiving in CWA**             | Removes book from Kobo                                | Removes book from Kobo                       |
+| Feature                              | Full Library Sync (Default)                                  | Shelf-Only Sync                                              |
+|--------------------------------------|--------------------------------------------------------------|--------------------------------------------------------------|
+| **Use case**                         | Having your entire library on the Kobo                       | Curated syncing of selected books                            |
+| **Books synced**                     | All books in CWA library                                     | Only books in designated "Kobo Sync" shelves [1]             |
+| **Setup**                            | Unselect "Sync only books in selected shelves"               | Select "Sync only books in selected shelves"                 |
+| **"Remove from collection" on Kobo** | Removes book from shelf in CWA                               | Removes book from shelf, removes book from Kobo on next sync |
+| **"Remove download" on Kobo**        | No change in CWA, can re-download on Kobo                    | No change in CWA, can re-download on Kobo                    |
+| **"Remove from my books" on Kobo**   | Archives the book in CWA and removes from shelf (if any) [2] | Unsyncs the book and removes from shelf [3]                  |
+| **Removal from CWA shelf**           | Removes book from Kobo collection, book stays on Kobo        | Removes book from Kobo                                       |
+| **Archiving in CWA**                 | Removes book from Kobo                                       | Removes book from Kobo                                       |
 
-Public shelves created by other users are not considered for shelf-only sync. Only shelves owned by the user performing the sync are used.
+- [1] Public shelves created by other users are not considered for shelf-only sync. Only shelves owned by the user performing the sync are used.
+- [2] If the book is in a Kobo collection, restoring it from the archive in CWA will not automatically return it to the shelf.
+- [3] in V3.1.4 and below, the book will also be archived in CWA.
 
 
 #### Setting Up Shelf-Only Sync
