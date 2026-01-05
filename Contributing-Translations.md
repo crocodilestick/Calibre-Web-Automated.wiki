@@ -33,7 +33,7 @@
 | Japanese ([ja](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ja/LC_MESSAGES)) | 1207 | 315 | 73% |
 | Khmer ([km](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/km/LC_MESSAGES)) | 1207 | 763 | 36% |
 | Korean ([ko](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ko/LC_MESSAGES)) | 1207 | 116 | 90% |
-| Dutch ([nl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/nl/LC_MESSAGES)) | 1207 | 295 | 75% |
+| Dutch ([nl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/nl/LC_MESSAGES)) | 1207 | 287 | 76% |
 | Norwegian ([no](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/no/LC_MESSAGES)) | 1207 | 474 | 60% |
 | Polish ([pl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pl/LC_MESSAGES)) | 1207 | 110 | 90% |
 | Portuguese ([pt](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pt/LC_MESSAGES)) | 1207 | 294 | 75% |
