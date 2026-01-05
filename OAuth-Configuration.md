@@ -149,21 +149,44 @@ Configure how CWA extracts user information from JWT tokens:
 1. **Group Detection**: CWA checks the `groups` claim in JWT tokens from your OAuth provider
 2. **Admin Assignment**: Users belonging to the configured admin group automatically get admin privileges
 3. **Default Role**: Users without the admin group get standard user privileges
-4. **Automatic Updates**: Role assignment happens during every login
+4. **Automatic Updates**: Role assignment happens during every login (when group management is enabled)
 
 #### Configuration Steps
 
-1. **Enable Groups in OAuth Scopes**: 
+1. **Enable Group-Based Management** (Admin > Basic Configuration > Security Settings):
+   ```
+   ☑ Enable OAuth Group-Based Admin Role Management
+   ```
+   *When enabled, admin privileges are automatically granted/revoked based on OAuth group membership.*
+   *When disabled, you can manually manage admin roles in the user management panel.*
+
+2. **Enable Groups in OAuth Scopes**: 
    ```
    OAuth Scopes: openid profile email groups
    ```
    *Note: The `groups` scope is required for group-based role assignment*
 
-2. **Set Admin Group Name**:
+3. **Set Admin Group Name**:
    ```
    OAuth group for Admin: admin
    ```
    *This should match the exact group name from your OAuth provider*
+
+#### Disabling Automatic Role Management
+
+If you prefer to manually manage admin roles, you have two options:
+
+**Option 1: Use the Global Setting (Recommended)**
+1. Go to **Admin > Basic Configuration > Security Settings**
+2. Uncheck **"Enable OAuth Group-Based Admin Role Management"**
+3. Manually assign admin roles in **Admin > User Management**
+
+**Option 2: Clear the Admin Group Field (Legacy)**
+1. Go to **Admin > Admin > Edit OAuth/OIDC Provider**
+2. Clear the **"OAuth group for Admin"** field (leave it empty)
+3. Save the configuration
+
+Both methods prevent OAuth logins from automatically revoking admin privileges when users aren't in the configured group. The global setting is recommended because it's more explicit and provides better logging.
 
 #### Example JWT Token Structure
 
@@ -192,9 +215,15 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
 
 #### Troubleshooting Groups
 
-- **Users not getting admin role**: Verify `groups` is in OAuth scopes and group name matches exactly
+- **Users not getting admin role**: 
+  - Verify **"Enable OAuth Group-Based Admin Role Management"** is checked in Security Settings
+  - Verify `groups` is in OAuth scopes and group name matches exactly (case-insensitive)
+  - Check provider configuration for group claims
+- **Admin role being revoked unexpectedly**: 
+  - If your OAuth provider doesn't return a `groups` claim, disable **"Enable OAuth Group-Based Admin Role Management"** in Security Settings
+  - Manually assign admin roles in User Management panel
 - **Group claim missing**: Check provider configuration for group claims
-- **Wrong group format**: Some providers use arrays, others use strings
+- **Wrong group format**: Some providers use arrays, others use strings (CWA handles both)
 
 ---
 
