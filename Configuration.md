@@ -108,6 +108,45 @@ In the default behavior Calibre-Web Automated converts all title and author name
 Tick this to embed all metadata into the `.epub` files for ebooks when doing a conversion, download, Kobo Sync, or email to Kindle/other e-reader.  
 This ensures that the Title, Author, Series, Description, Tags, Cover Art, etc. that is set in CWA is also shown on the downloaded file and will be present no matter where the file is read.
 
+#### Full Text Search (FTS)
+Enable Full Text Search indexing to search inside book content, not just titles and authors. When enabled, Calibre indexes the text content of your books in the background using its FTS5 engine.
+
+**Basic Configuration vs. CWA Settings:**
+- **Basic Configuration page**: Simple checkbox to enable/disable FTS
+- **[CWA Settings page](https://github.com/crocodilestick/Calibre-Web-Automated/wiki/CWA-Settings)**: Advanced FTS management with live status monitoring, progress tracking, and control buttons
+
+**Advanced Management (CWA Settings page):**
+The CWA Settings page provides comprehensive FTS control:
+- **Real-time status**: Shows current indexing state (Active/Disabled/Error)
+- **Progress tracking**: Displays "X of Y books indexed (Z%)" with live updates every 10 seconds
+- **90% threshold**: Search becomes active once ≥90% of library is indexed (shown with ✅/❌ indicator)
+- **Action buttons**:
+  - **Enable FTS**: Starts background indexing process
+  - **Disable FTS**: Stops indexing (⚠️ requires complete re-indexing on re-enable)
+  - **Reindex All**: Forces re-indexing of entire library
+  - **Refresh Status**: Manual status update
+
+**Performance Characteristics:**
+- **CPU**: Moderate usage for text extraction and tokenization
+- **Disk I/O**: Heavy - reads every book file sequentially
+- **Memory**: Low - processes one book at a time
+- **Network I/O**: Can be significant for large files on NFS/SMB shares
+
+**For Large Libraries (10,000+ books):**
+Initial indexing may take hours to days depending on:
+- Book file sizes (PDFs are slower than EPUBs)
+- Disk/network speed
+- CPU speed
+
+**Important Notes:**
+- ⚠️ **Disabling FTS invalidates the index** - Re-enabling requires complete re-indexing from 0. This is Calibre's design to ensure index consistency, not a CWA limitation.
+- ✅ **Background process** - Indexing doesn't block CWA. Your library remains fully usable during indexing.
+- 📊 **Network shares** - Indexing on NFS/SMB mounts is slower due to network I/O latency.
+- 🔍 **Fallback behavior** - Until 90% indexed, standard (non-FTS) search is used automatically.
+
+**Supported Book Formats for Indexing:**
+EPUB, MOBI, AZW, AZW3, PDF, TXT, HTML, FB2, DOCX, ODT, RTF, and more (28+ formats supported by Calibre)
+
 ### Enable Uploading:
 Tick to enable uploading of PDF, kepub, epub, FB2, TXT, Mobi, AZW, AZW3, HTML, RTF, ODT, DJVU, PRC, DOC, DOCX, MP3, M4A, M4B, CBR, CBZ, and CBT files. The allowed file formats can be changed by editing the **Allowed Upload Fileformats** list. If imagemagick library is installed, covers can be extracted from some (PDF, epub, CBT, CBZ) of the uploaded file formats. With installed rarfile covers from cbr files can be extracted also. If a language viewing restriction is applied while uploading the book, book language is automatically set to this language to allow the user to view the recently uploaded book. 
 Books can also be uploaded using drag and drop. Just drag your files to the main area of Calibre-Web Automated, the shelf order page is excluded, all other pages work. Uploading more than one file at a time is also possible. 
