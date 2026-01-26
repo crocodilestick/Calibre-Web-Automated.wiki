@@ -210,7 +210,56 @@ If you need to reset your sync status:
 1. Admin can force full sync in user settings
 2. Or delete auth token and regenerate
 
---
+---
+
+## 🔧 Database Maintenance & Migrations
+
+### Automatic Database Migration (v3.2.0+)
+
+Starting with v3.2.0, CWA automatically ensures `ON DELETE CASCADE` exists for progress sync tables. This prevents foreign key constraint errors when books/users are deleted.
+
+#### What Gets Migrated
+
+CWA adds `ON DELETE CASCADE` to these tables when missing:
+- **`book_format_checksums`**: Book format checksums for KOReader sync
+- **`kosync_progress`**: Reading progress data from KOSync protocol
+
+#### When Migration Happens
+
+- **On startup**: If a table exists and its schema matches, CWA checks for `ON DELETE CASCADE`.
+- **If missing**: CWA rebuilds the table in place and keeps only rows with valid parent records.
+- **If already correct**: No changes are made.
+
+#### Migration Behavior
+
+**Normal Case**:
+1. Detect missing `ON DELETE CASCADE`
+2. Create a new table with the correct foreign key
+3. Copy valid rows (drops orphaned rows)
+4. Swap the tables and recreate indexes
+
+**If Migration Fails**:
+- Error is logged but startup continues
+- Check logs at `/config/log_archive/`
+
+#### Data Loss Notice
+
+✅ **No data loss for valid rows**
+⚠️ **Orphan rows are dropped** (rows whose parent book/user no longer exists)
+⚠️ **Progress/checksum data is cache/sync data** and can be recreated or re-synced
+
+#### Why This Migration Is Needed
+
+**Problem**: Calibre Desktop (and other tools) enable SQLite foreign key constraints, which caused deletion errors:
+```
+FOREIGN KEY constraint failed
+```
+
+**Solution**: Add `ON DELETE CASCADE` so deleting a book/user automatically deletes related progress data.
+
+**Result**: Full compatibility between CWA, Calibre Desktop, and command-line tools.
+
+---
 
 ## Developer Information
 
