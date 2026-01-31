@@ -57,7 +57,7 @@ Help make Calibre-Web Automated accessible to users around the world by improvin
 
 
 ## 1️⃣ &nbsp;Find Your Language's Translation File
-- 🌐 Navigate to the [translations section of the CWA repository](https://github.com/janeczku/calibre-web/tree/master/cps/translations).
+- 🌐 Navigate to the [translations section of the CWA repository](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations).
 - 🗂️ Locate the folder for your language (e.g., `de` for German, `fr` for French).
 - 📥 Download the `messages.po` file from `cps/translations/<your_language>/LC_MESSAGES/messages.po`.
 
