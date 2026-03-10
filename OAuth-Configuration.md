@@ -23,6 +23,9 @@
 **How it Works:**
 When a new user logs in via OAuth for the first time, CWA automatically applies all default configuration settings from **Admin Panel** → **Basic Configuration** → **Feature Configuration**. This ensures OAuth users get the same default permissions and interface settings as users created manually by administrators.
 
+**Default User Permissions:**
+Default permissions are configured in **Admin Panel** → **Edit UI Configuration**
+
 **Admin Group Override:**
 If the OAuth user is a member of the configured admin group (set in OAuth configuration), they receive admin role permissions instead of the default role, but all other default settings still apply.
 
