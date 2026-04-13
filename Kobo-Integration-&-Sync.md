@@ -46,6 +46,12 @@ Set the `api_endpoint` key in `[OneStoreServices]` to your generated auth URL.
    [OneStoreServices]
    api_endpoint=https://yourserver.example/kobo/<your-auth-token>
    ```
+5bis. With recent devices (i.e. libra colour) 'Kobo eReader.conf' will be automatically restored and the line above will be erased. -> If necessary delete api_endpoint from kobo and replace 'image_host', 'image_url_quality_template' and 'image_url_template' with your own.
+   ```
+   image_host=http://yourserver.example:8083
+   image_url_quality_template=http://yourserver.example:8083/kobo/<your-auth-token>/{ImageId}/{width}/{height}/{Quality}/isGreyscale/image.jpg
+   image_url_template=http://yourserver.example:8083/kobo/<your-auth-token>/{ImageId}/{width}/{height}/false/image.jpg
+   ```
 6. Save and safely eject your Kobo
 
 ### Step 3: Initial Sync
