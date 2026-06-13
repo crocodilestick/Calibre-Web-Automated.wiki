@@ -317,7 +317,7 @@ In this example, if **OAuth group for Admin** is set to `admin`, this user will 
    Authorization flow: default-authorization-flow
    Client type: Confidential
    Redirect URIs: https://your-cwa-domain.com/login/generic/authorized
-   Scopes: openid profile email ak_proxy
+   Scopes: openid profile email
    ```
    ⚠️ **Important**: Replace `your-cwa-domain.com` with your actual CWA domain and include the port if non-standard (e.g., `:8083`)
 
