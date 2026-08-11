@@ -422,7 +422,8 @@ If you accidentally lock yourself out, you will need to manually re-enable stand
 - ❌ Experiencing "invalid redirect URI" errors that resolve on retry
 
 **How to configure**:
-1. Navigate to **Admin Panel** → **Basic Configuration** → **OAuth Settings**
+1. Navigate to **Admin Panel** → **Edit Basic Configuration**
+2. Scroll down to **Feature Configuration** and select `Login type` -> `Use OAuth (requires HTTPS)`
 2. Find the **OAuth Redirect Host** field
 3. Enter your **Calibre-Web Automated instance URL** including protocol: `https://your-cwa-domain.com`
 4. Save and restart CWA
