@@ -21,30 +21,30 @@
 |---|---|---|---|
 | Arabic ([ar](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ar/LC_MESSAGES)) | 1541 | 533 | 65% |
 | Czech ([cs](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/cs/LC_MESSAGES)) | 1541 | 20 | 98% |
-| German ([de](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/de/LC_MESSAGES)) | 1541 | 5 | 99% |
+| German ([de](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/de/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Greek ([el](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/el/LC_MESSAGES)) | 1541 | 702 | 54% |
-| Spanish ([es](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/es/LC_MESSAGES)) | 1541 | 16 | 98% |
+| Spanish ([es](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/es/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Finnish ([fi](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/fi/LC_MESSAGES)) | 1541 | 856 | 44% |
-| French ([fr](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/fr/LC_MESSAGES)) | 1541 | 5 | 99% |
-| Galician ([gl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/gl/LC_MESSAGES)) | 1541 | 566 | 63% |
+| French ([fr](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/fr/LC_MESSAGES)) | 1541 | 0 | 100% |
+| Galician ([gl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/gl/LC_MESSAGES)) | 1541 | 1 | 99% |
 | Hungarian ([hu](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/hu/LC_MESSAGES)) | 1541 | 139 | 90% |
 | Indonesian ([id](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/id/LC_MESSAGES)) | 1541 | 564 | 63% |
-| Italian ([it](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/it/LC_MESSAGES)) | 1541 | 349 | 77% |
+| Italian ([it](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/it/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Japanese ([ja](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ja/LC_MESSAGES)) | 1541 | 401 | 73% |
 | Khmer ([km](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/km/LC_MESSAGES)) | 1541 | 1031 | 33% |
 | Korean ([ko](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ko/LC_MESSAGES)) | 1541 | 5 | 99% |
-| Dutch ([nl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/nl/LC_MESSAGES)) | 1541 | 317 | 79% |
+| Dutch ([nl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/nl/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Norwegian ([no](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/no/LC_MESSAGES)) | 1541 | 724 | 53% |
-| Polish ([pl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pl/LC_MESSAGES)) | 1541 | 349 | 77% |
+| Polish ([pl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pl/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Portuguese ([pt](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pt/LC_MESSAGES)) | 1541 | 544 | 64% |
-| Portuguese (Brazil) ([pt_BR](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pt_BR/LC_MESSAGES)) | 1541 | 349 | 77% |
-| Russian ([ru](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ru/LC_MESSAGES)) | 1541 | 257 | 83% |
-| Slovak ([sk](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/sk/LC_MESSAGES)) | 1541 | 543 | 64% |
+| Portuguese (Brazil) ([pt_BR](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/pt_BR/LC_MESSAGES)) | 1541 | 0 | 100% |
+| Russian ([ru](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/ru/LC_MESSAGES)) | 1541 | 1 | 99% |
+| Slovak ([sk](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/sk/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Slovenian ([sl](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/sl/LC_MESSAGES)) | 1541 | 45 | 97% |
 | Swedish ([sv](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/sv/LC_MESSAGES)) | 1541 | 628 | 59% |
-| Turkish ([tr](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/tr/LC_MESSAGES)) | 1541 | 38 | 97% |
+| Turkish ([tr](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/tr/LC_MESSAGES)) | 1541 | 2 | 99% |
 | Ukrainian ([uk](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/uk/LC_MESSAGES)) | 1541 | 776 | 49% |
-| Vietnamese ([vi](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/vi/LC_MESSAGES)) | 1541 | 822 | 46% |
+| Vietnamese ([vi](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/vi/LC_MESSAGES)) | 1541 | 0 | 100% |
 | Chinese (Simplified, China) ([zh_Hans_CN](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/zh_Hans_CN/LC_MESSAGES)) | 1541 | 5 | 99% |
 | Chinese (Traditional, Taiwan) ([zh_Hant_TW](https://github.com/crocodilestick/Calibre-Web-Automated/tree/main/cps/translations/zh_Hant_TW/LC_MESSAGES)) | 1541 | 19 | 98% |
 <!-- TRANSLATION_STATUS_END -->
